@@ -12,7 +12,7 @@ export default function SignIn() {
 
   const router = useRouter();
   const handleSubmit = (e) => {
-    e.preventDefault(); // səhifənin yenilənməsinin qarşısını alır
+    e.preventDefault();
     alert(`Salam, ${name}!`);
   };
   return (
@@ -42,13 +42,14 @@ export default function SignIn() {
                 type="password"
                 id="password"
                 name="password"
+                placeholder="Password daxil edin"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
             </div>
-            <div className={styles.forgotPassword}>Şifrənu unutmusunuz?</div>
+            <div className={styles.forgotPassword}>Şifrəni unutmusunuz?</div>
 
-            <button type="submit">Daxil Ol</button>
+            <button className={styles.signInBtn} type="submit">Daxil Ol</button>
           </form>
           <div className={styles.signUp}>
             <h6>Hesabınız yoxdur?</h6>{" "}

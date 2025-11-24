@@ -1,50 +1,144 @@
-.signIn{
+.signIn {
+  width: 100%;
+  background-image: url("../../../public//images/bookLibrary1.png");
+  height: 100vh;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  .signInContainer {
+    background-color: #3c2a21e4;
     width: 100%;
-    background-image: url("../../../public//images/bookLibrary1.png");
-    height: 100vh;
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
+    height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    .signInContainer{
-        background-color: #3c2a21e4;
+    .signInContent {
+      background-color: #5c3d2e;
+      width: 35%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 12px;
+      gap: 10px;
+      padding: 40px;
+      h1 {
+        font-size: 32px;
+        font-family: Poppins;
+        font-weight: 700;
+        line-height: normal;
+        letter-spacing: normal;
+        color: #ffffff;
+      }
+      p {
+        text-align: center;
+        font-size: 18px;
+        font-family: Nunito;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: normal;
+        color: #e0d7d0;
+        margin-bottom: 30px;
+      }
+      form {
+        width: 94%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-end;
+        label {
+          width: 100%;
+          font-family: Nunito;
+          font-size: 16px;
+          font-weight: 500;
+          color: #e0d7d0;
+          letter-spacing: normal;
+          line-height: normal;
+          margin-bottom: 8px;
+        }
+        .inputGroup {
+          background-color: yellow;
+          display: flex;
+          justify-content: flex-start;
+          align-items: center;
+          gap: 5px;
+          background-color: #4a352b;
+          border: 1px solid #5c3d2e;
+          border-radius: 8px;
+          width: 98%;
+          padding: 12px 16px;
+          margin-bottom: 15px;
+          .icon {
+            color: #a0522d;
+          }
+          input::placeholder {
+            color: #e0d7d0;
+          }
+          input {
+            font-family: Poppins;
+            font-size: 16px;
+            width: 90%;
+            border: 1px solid transparent;
+            color: #ffffff;
+            &:hover,
+            &:focus {
+              font-family: Nunito;
+              outline: none;
+              border-color: transparent;
+              box-shadow: none;
+            }
+          }
+        }
+        .forgotPassword {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          font-family: Nunito;
+          font-size: 16px;
+          color: #a0522d;
+          font-weight: 500;
+          &:hover {
+            cursor: pointer;
+          }
+        }
+        .signInBtn {
+          margin: 20px 0;
+          background-color: #a0522d;
+          color: #ffffff;
+          width: 100%;
+          padding: 20px 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+          border-radius: 12px;
+          border: none;
+          font-size: 20px;
+          font-family: Poppins;
+          font-weight: 600;
+        }
+      }
+      .signUp {
         width: 100%;
-        height: 100%;
         display: flex;
         justify-content: center;
         align-items: center;
-        .signInContent{
-            background-color: #5C3D2E;
-            width: 35%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            border-radius: 12px;
-            gap: 10px;
-            h1{
-                font-size: 32px;
-                font-family: Poppins;
-                font-weight: 700;
-                line-height: normal;
-                letter-spacing: normal;
-                color: #FFFFFF;
-            }
-            p{
-                text-align: center;
-                font-size: 18px;
-                font-family: Nunito;
-                font-weight: 400;
-                line-height: normal;
-                letter-spacing: normal;
-                color: #E0D7D0;
-            }
-            form{
-                background-color: rebeccapurple;
-                width: 90%;
-            }
+        font-size: 16px;
+        font-weight: 400;
+        font-family: Nunito;
+        color: #e0d7d0;
+        gap: 5px;
+        span {
+          color: #a0522d;
+          &:hover {
+            cursor: pointer;
+          }
         }
+      }
     }
+  }
 }
