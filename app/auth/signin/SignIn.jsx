@@ -27,6 +27,7 @@ export default function SignIn() {
       );
 
       if (user) {
+        localStorage.setItem("user", JSON.stringify(user));
         alert(`Salam, ${user.username || user.email}!`);
         router.push("/dashboard");
       } else {
