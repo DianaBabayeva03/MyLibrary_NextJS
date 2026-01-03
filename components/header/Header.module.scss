@@ -1,0 +1,114 @@
+.header{
+    background-color: #5C3D2E;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 0;
+    color: white;
+    font-family: "Poppins";
+    .headerContainer{
+        width: 85%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        .headerLogo{
+            width: 13%;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 5px;
+            .luBook{
+                font-size: 26px;
+            }
+            h1{
+                font-size: 24px;
+                font-weight: 600;
+            }
+        }
+        .navBar{
+            width: 35%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            ul{
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                li{
+                    list-style: none;
+                    a{
+                        text-decoration: none;
+                        font-size: 16px;
+                        font-weight: 500;
+                        color: #E0D7D0;
+                        transition: 0.5s ease;
+                        padding-bottom: 4px;
+                        &:hover{
+                            cursor: pointer;
+                            color: white;
+                            text-decoration: underline;
+                        }
+                    }
+                }
+            }
+        }
+        .profileBox{
+            width: 18%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 15px;
+            .searchInp{
+                width: 10%;
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                // input{
+                //     width: 80%;
+                //     background-color: transparent;
+                //     color: white;
+                //     outline: none;
+                //     border: 1px solid white;
+                //     border-radius: 5px;
+                //     padding-left: 5px;
+                // }
+                .searchIcon{
+                    font-size: 16px;
+                    color: #E0D7D0;
+                }
+            }
+            .line{
+                width: 1px;
+                height: 25px;
+                background-color: black;
+            }
+            .myProfile{
+                width: 45%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                transition: 0.5s ease;
+                span{
+                    font-size: 16px;
+                    color: #E0D7D0;
+                    
+                transition: 0.5s ease;
+                }
+                h3{
+                    font-size: 16px;
+                    font-weight: 400;
+                    color: #E0D7D0;
+                transition: 0.5s ease;
+                }
+                &:hover{
+                    cursor: pointer;
+                    span, h3{
+                        color: white;
+                    }
+                }
+            }
+        }
+    }
+}

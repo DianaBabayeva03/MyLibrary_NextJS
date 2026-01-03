@@ -5,16 +5,41 @@ import styles from "./SignIn.module.scss";
 import { useRouter } from "next/navigation";
 import { FaRegUser } from "react-icons/fa6";
 import { FaLock } from "react-icons/fa";
+import axios from "axios";
 
 export default function SignIn() {
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const router = useRouter();
-  const handleSubmit = (e) => {
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert(`Salam, ${name}!`);
+    setLoading(true);
+
+    try {
+      const res = await axios.get("https://6944f41f7dd335f4c361c9c3.mockapi.io/users");
+      const users = res.data;
+
+      const user = users.find(
+        (u) => (u.username === name || u.email === name) && u.password === password
+      );
+
+      if (user) {
+        alert(`Salam, ${user.username || user.email}!`);
+        router.push("/dashboard");
+      } else {
+        alert("İstifadəçi adı və ya şifrə səhvdir!");
+      }
+    } catch (error) {
+      console.error(error);
+      alert("Xəta baş verdi, bir daha yoxlayın plss.");
+    } finally {
+      setLoading(false);
+    }
   };
+
   return (
     <div className={styles.signIn}>
       <div className={styles.signInContainer}>
@@ -47,10 +72,14 @@ export default function SignIn() {
                 onChange={(e) => setPassword(e.target.value)}
               />
             </div>
+
             <div className={styles.forgotPassword}>Şifrəni unutmusunuz?</div>
 
-            <button className={styles.signInBtn} type="submit">Daxil Ol</button>
+            <button className={styles.signInBtn} type="submit" disabled={loading}>
+              {loading ? "Giriş olunur..." : "Daxil Ol"}
+            </button>
           </form>
+
           <div className={styles.signUp}>
             <h6>Hesabınız yoxdur?</h6>{" "}
             <span onClick={() => router.push("/auth/signup")}>
