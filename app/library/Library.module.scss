@@ -1,77 +1,176 @@
-.libraryBooksCards {
+body{
+  
+  background-color: #f5f0e1;
+}
+.libraryContent {
+  background-color: #f5f0e1;
   width: 100%;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 30px;
-
-  .libraryBookCard {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 0;
+  .libraryContentContainer {
+    width: 80%;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: center;
-    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
-    border-radius: 12px;
-    padding: 16px;
-    transition: transform 0.2s ease-in-out;
-
-    &:hover {
-      transform: translateY(-5px);
+    justify-content: flex-start;
+    h1 {
+      font-size: 40px;
+      font-weight: 700;
+      font-family: "Poppins";
+      color: #5c3d2e;
+      margin-bottom: 20px;
     }
-
-    /* ⬇️ JSX-də bookImg */
-    .bookImg {
+    .libraryFilters {
       width: 100%;
-      height: auto;
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
       align-items: center;
-      overflow: hidden;
-      border-radius: 8px;
-      margin-bottom: 12px;
-
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
+      .librarySearchBox {
+        background-color: #ffffff57;
+        margin-bottom: 40px;
+        width: 70%;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        border-radius: 30px;
+        border: 1px solid #705f567c;
+        padding: 12px 20px;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.05);
+        gap: 15px;
+        span {
+          font-size: 20px;
+          color: #705f56;
+        }
+        input {
+          color: #705f56;
+          border: none;
+          outline: none;
+          font-size: 16px;
+          font-weight: 600;
+          font-family: "Nunito";
+          flex-grow: 1;
+          &::placeholder {
+            color: #bba395;
+            font-weight: 600;
+          }
+        }
+      }
+      .librarySortBox {
+        background-color: #ffffff57;
+        margin-bottom: 40px;
+        width: 27%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 30px;
+        border: 1px solid #705f567c;
+        padding: 12px 20px;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.05);
+        gap: 10px;
+        select {
+          border: none;
+          outline: none;
+          appearance: none;
+          background-color: transparent;
+          font-family: "Nunito";
+          color: #705f56;
+          font-size: 16px;
+          font-weight: 600;
+          option {
+            padding: 6px 10px;
+          }
+        }
+        span {
+          font-size: 16px;
+          color: #705f56;
+        }
       }
     }
-
-    /* ⬇️ JSX-də bookText */
-    .bookText {
+    .libraryBooksCards {
       width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 30px;
+      .libraryBookCard {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+        border-radius: 12px;
+        padding: 16px;
+        transition: transform 0.2s ease-in-out;
+        &:hover {
+          transform: translateY(-5px);
+        }
+        .bookImg {
+          width: 100%;
+          height: auto;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          overflow: hidden;
+          border-radius: 8px;
+          margin-bottom: 12px;
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+        }
+        .bookText {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 6px;
+
+          h3 {
+            color: #5c3d2e;
+            font-size: 18px;
+            font-weight: 600;
+            font-family: "Poppins";
+          }
+
+          h4 {
+            font-family: "Nunito";
+            color: #7a635b;
+            font-size: 14px;
+            font-weight: 400;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .libraryContent {
+    .libraryContentContainer {
+      width: 90%;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
-
-      h3 {
-        color: #5c3d2e;
-        font-size: 18px;
-        font-weight: 600;
-        font-family: "Poppins";
+      align-items: center;
+      justify-content: center;
+      h1 {
+        font-size: 30px;
       }
-
-      h4 {
-        font-family: "Nunito";
-        color: #7a635b;
-        font-size: 14px;
-        font-weight: 400;
+      .libraryFilters {
+        flex-direction: column;
+        justify-content: center;
+        .librarySearchBox {
+          width: 100%;
+          margin-bottom: 20px;
+        }
+        .librarySortBox {
+          background-color: #ffffff57;
+          margin-bottom: 40px;
+          width: 100%;
+        }
       }
-
-      /* ⭐⭐⭐ RATING */
-      .bookRaiting {
-        display: flex;
-        gap: 4px;
-        margin-top: 4px;
-      }
-
-      .starWrapper {
-        position: relative;
-        width: 20px;
-        height: 20px;
-      }
-
-      .emptyStar {
-        color: #d1d5db;
-        font-size: 20px;
-      }}}}
+    }
+  }
+}

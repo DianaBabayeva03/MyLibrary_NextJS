@@ -1,6 +1,9 @@
 "use client";
-import { FaRegStar, FaSearch, FaStar } from "react-icons/fa";
+import { FaSearch} from "react-icons/fa";
+import { IoIosArrowDown } from "react-icons/io";
 import styles from "./Library.module.scss";
+import StarRating from "@/components/ui/rating/StarRating";
+import { useState } from "react";
 
 export default function Library() {
 
@@ -14,7 +17,7 @@ export default function Library() {
       genre: "Fantasy",
       read: true,
       addedAt: "2026-01-01",
-      rating: 8, 
+      rating: 4.5, 
     },
     {
       id: 2,
@@ -25,7 +28,7 @@ export default function Library() {
       genre: "Science Fiction",
       read: true,
       addedAt: "2026-01-02",
-      rating: 7.5,
+      rating: 3.5,
     },
     {
       id: 3,
@@ -46,7 +49,7 @@ export default function Library() {
       genre: "Dystopian",
       read: false,
       addedAt: "2026-01-04",
-      rating: 9,
+      rating: 4,
     },
     {
       id: 5,
@@ -57,7 +60,7 @@ export default function Library() {
       genre: "Fantasy",
       read: true,
       addedAt: "2026-01-05",
-      rating: 6.5,
+      rating: 4.5,
     },
     {
       id: 6,
@@ -68,7 +71,7 @@ export default function Library() {
       genre: "Science Fiction",
       read: false,
       addedAt: "2026-01-06",
-      rating: 8.5,
+      rating: 2.5,
     },
     {
       id: 7,
@@ -79,7 +82,7 @@ export default function Library() {
       genre: "Psychological Fiction",
       read: true,
       addedAt: "2026-01-07",
-      rating: 7,
+      rating: 3,
     },
     {
       id: 8,
@@ -90,9 +93,37 @@ export default function Library() {
       genre: "Psychological Thriller",
       read: false,
       addedAt: "2026-01-08",
-      rating: 4.5,
+      rating: 5,
     },
   ];
+
+  const [search, setSearch] = useState("");
+  const [sortType, setSortType] = useState("");
+
+  const handleSearch = (event) => {
+    setSearch(event.target.value);
+  };
+  
+  const handleSorted = (event) => {
+    setSortType(event.target.value)
+  }
+
+  const searchSortData = books
+  .filter((item) => {
+    const book = search.toLowerCase();
+    return (
+      item.title.toLowerCase().includes(book) || item.author.toLowerCase().includes(book) || item.genre.toLowerCase().includes(book)
+    )
+  })
+  .sort((a,b) => {
+    if(sortType === "new"){
+      return new Date(b.addedAt) - new Date(a.addedAt)
+    } else if(sortType === "old"){
+      return new Date(a.addedAt) - new Date(b.addedAt)
+    }
+    return 0
+  })
+  
 
   return (
     <>
@@ -107,20 +138,24 @@ export default function Library() {
               <input
                 type="text"
                 name=""
-                id=""
-                placeholder="Kitab adi, muellif ve ya janr uzre axtarish..."
+                value={search}
+                onChange={handleSearch}
+                placeholder="Kitab adı, müəllif və ya janr üzrə axtarış..."
               />
             </div>
             <div className={styles.librarySortBox}>
-              <select name="" id="">
-                <option value="">Siralama: en son elave olunanlar</option>
-                <option value="">Siralama: en 1ci elave olunanlar</option>
+              <select name="" id="" value={sortType} onChange={handleSorted} >
+                <option value="new">Siralama: en son elave olunanlar</option>
+                <option value="old">Siralama: en 1ci elave olunanlar</option>
               </select>
+              <span>
+                <IoIosArrowDown />
+              </span>
             </div>
           </div>
           
           <div className={styles.libraryBooksCards}>
-            {books.map((book) => {
+            {searchSortData.map((book) => {
               const starValue = book.rating / 2;
 
               return (
@@ -134,22 +169,7 @@ export default function Library() {
                     <h4>{book.author}</h4>
 
                     <div className={styles.bookRaiting}>
-                      {[...Array(5)].map((_, index) => {
-                        const fillPercent =
-                          Math.min(Math.max(starValue - index, 0), 1) * 100;
-
-                        return (
-                          <span key={index} className={styles.starWrapper}>
-                            <FaRegStar className={styles.emptyStar} />
-                            <span
-                              className={styles.fullStar}
-                              style={{ width: `${fillPercent}%` }}
-                            >
-                              <FaStar />
-                            </span>
-                          </span>
-                        );
-                      })}
+                      <StarRating rating={book.rating} />
                     </div>
                   </div>
                 </div>
