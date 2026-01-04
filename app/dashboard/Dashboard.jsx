@@ -17,7 +17,7 @@ export default function Dashboard() {
       id: 1,
       title: "The Hobbit",
       author: "J.R.R. Tolkien",
-      cover: "https://images.penguinrandomhouse.com/cover/9780593622452",
+      cover: "https://m.media-amazon.com/images/I/81uEDUfKBZL.jpg",
       genre: "Fantasy",
       read: true,
       addedAt: "2026-01-01",
@@ -26,7 +26,7 @@ export default function Dashboard() {
       id: 2,
       title: "Dune",
       author: "Frank Herbert",
-      cover: "https://images.penguinrandomhouse.com/cover/9780593622452",
+      cover: "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1555447414i/44767458.jpg",
       genre: "Science Fiction",
       read: true,
       addedAt: "2026-01-02",
@@ -44,7 +44,7 @@ export default function Dashboard() {
       id: 4,
       title: "1984",
       author: "George Orwell",
-      cover: "https://images.penguinrandomhouse.com/cover/9780593622452",
+      cover: "https://i.dr.com.tr/cache/500x400-0/originals/0001904165001-1.jpg",
       genre: "Dystopian",
       read: false,
       addedAt: "2026-01-04",
@@ -53,7 +53,7 @@ export default function Dashboard() {
       id: 5,
       title: "Harry Potter",
       author: "J.K. Rowling",
-      cover: "https://images.penguinrandomhouse.com/cover/9780593622452",
+      cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3TO70YgJzFlvu80yyvff78mDUESHFYolpRw&s",
       genre: "Fantasy",
       read: true,
       addedAt: "2026-01-05",
@@ -62,16 +62,34 @@ export default function Dashboard() {
       id: 6,
       title: "The Martian",
       author: "Andy Weir",
-      cover: "https://images.penguinrandomhouse.com/cover/9780593622452",
+      cover: "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1413706054i/18007564.jpg",
       genre: "Science Fiction",
       read: false,
       addedAt: "2026-01-06",
+    },
+    {
+      id: 7,
+      title: "Amok",
+      author: "Stefan Zweig",
+      cover: "https://m.media-amazon.com/images/I/91impn9PpTL._UF1000,1000_QL80_.jpg",
+      genre: "Psychological Fiction",
+      read: true,
+      addedAt: "2026-01-07",
+    },
+    {
+      id: 8,
+      title: "The Psychiatrist",
+      author: "Wulf Dorn",
+      cover: "https://m.media-amazon.com/images/I/61z7mkVvItL._AC_UF1000,1000_QL80_.jpg",
+      genre: "Psychological Thriller",
+      read: false,
+      addedAt: "2026-01-08",
     },
   ];
 
   const recentlyAddedBooks = books.sort(
     (a, b) => new Date(b.addedAt) - new Date(a.addedAt)
-  );
+  ).slice(0,6); //men ancaq 6 dene kitabi gormek isteyirem son elave olunanlarda
 
   const totalBooks = books.length;
   const totalAuthors = new Set(books.map(book => book.author)).size;
@@ -95,8 +113,9 @@ export default function Dashboard() {
         </div>
       </section>
 
-      <div className={styles.recentlyBooks}>
-        <main className={styles.content}>
+      <div className={styles.recentlyAddedBooks}>
+        <div className={styles.recentlyAddedBooksContainer}>
+          <main className={styles.content}>
           <div className={styles.contentContainer}>
             <h2>Recently Added Books</h2>
             <div className={styles.booksCards}>
@@ -152,6 +171,7 @@ export default function Dashboard() {
             </div>
           </div>
         </aside>
+        </div>
       </div>
     </>
   );
