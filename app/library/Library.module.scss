@@ -1,0 +1,77 @@
+.libraryBooksCards {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 30px;
+
+  .libraryBookCard {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    padding: 16px;
+    transition: transform 0.2s ease-in-out;
+
+    &:hover {
+      transform: translateY(-5px);
+    }
+
+    /* ⬇️ JSX-də bookImg */
+    .bookImg {
+      width: 100%;
+      height: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      border-radius: 8px;
+      margin-bottom: 12px;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    /* ⬇️ JSX-də bookText */
+    .bookText {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+
+      h3 {
+        color: #5c3d2e;
+        font-size: 18px;
+        font-weight: 600;
+        font-family: "Poppins";
+      }
+
+      h4 {
+        font-family: "Nunito";
+        color: #7a635b;
+        font-size: 14px;
+        font-weight: 400;
+      }
+
+      /* ⭐⭐⭐ RATING */
+      .bookRaiting {
+        display: flex;
+        gap: 4px;
+        margin-top: 4px;
+      }
+
+      .starWrapper {
+        position: relative;
+        width: 20px;
+        height: 20px;
+      }
+
+      .emptyStar {
+        color: #d1d5db;
+        font-size: 20px;
+      }}}}

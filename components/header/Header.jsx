@@ -3,8 +3,10 @@ import { LuBook } from "react-icons/lu";
 import styles from "./Header.module.scss";
 import { FaSearch } from "react-icons/fa";
 import { FaUser } from "react-icons/fa6";
+import { useRouter } from "next/navigation";
 
 export default function Header(){
+    const router = useRouter();
     return(
         <>
         <header className={styles.header}>
@@ -15,9 +17,9 @@ export default function Header(){
                 </div>
                 <nav className={styles.navBar}>
                     <ul>
-                        <li><a href="">Əsas səhifə</a></li>
-                        <li><a href="">Kitabxanam</a></li>
-                        <li><a href="">Kitab Əlavə Et</a></li>
+                        <li onClick={()=> router.push("/dashboard")}>Əsas səhifə</li>
+                        <li onClick={() => router.push("/library")}>Kitabxanam</li>
+                        <li>Kitab Əlavə Et</li>
                     </ul>
                 </nav>
                 <div className={styles.profileBox}>
