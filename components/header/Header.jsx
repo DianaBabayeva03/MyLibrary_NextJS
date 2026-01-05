@@ -19,7 +19,7 @@ export default function Header(){
                     <ul>
                         <li onClick={()=> router.push("/dashboard")}>Əsas səhifə</li>
                         <li onClick={() => router.push("/library")}>Kitabxanam</li>
-                        <li>Kitab Əlavə Et</li>
+                        <li onClick={()=> router.push("/addnewbook")}>Kitab Əlavə Et</li>
                     </ul>
                 </nav>
                 <div className={styles.profileBox}>
