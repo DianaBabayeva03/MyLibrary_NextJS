@@ -37,135 +37,205 @@ body {
     }
     .addNewBookCard {
       background-color: #f7f5f4;
-
+      width: 100%;
       border-radius: 16px;
       padding: 32px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 
       .form {
-        display: grid;
-        grid-template-columns: 2fr 1fr;
-        gap: 32px;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
         .left {
+          width: 55%;
           display: flex;
           flex-direction: column;
-          gap: 18px;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 20px;
           .formGroup {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            label {
+              font-family: "Poppins";
+              font-size: 14px;
+              font-weight: 600;
+              color: #5c3d2e;
+              text-transform: uppercase;
+              span {
+                color: red;
+                font-weight: 700;
+              }
+            }
 
-  label {
-    font-size: 13px;
-    font-weight: 600;
-    color: #5b3a29;
-  }
+            input,
+            textarea {
+              width: 100%;
+              padding: 10px 12px;
+              border-radius: 8px;
+              border: 1px solid #e2d3c6;
+              font-size: 14px;
+              outline: none;
 
-  input,
-  select,
-  textarea {
-    padding: 10px 12px;
-    border-radius: 8px;
-    border: 1px solid #e2d3c6;
-    font-size: 14px;
-    outline: none;
+              &:focus {
+                border-color: #5b3a29;
+              }
+            }
 
-    &:focus {
-      border-color: #5b3a29;
-    }
-  }
+            textarea {
+              min-height: 100px;
+              resize: none;
+            }
+          }
+          .row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            .formGroup {
+              width: 50%;
+              select {
+                width: 100%;
+                padding: 10px 12px;
+                border-radius: 8px;
+                border: 1px solid #e2d3c6;
+                font-size: 14px;
+                outline: none;
 
-  textarea {
-    min-height: 100px;
-    resize: none;
-  }
-}
+                &:focus {
+                  border-color: #5b3a29;
+                }
+              }
+            }
+          }
         }
+        .right {
+          width: 40%;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: center;
+          gap: 10px;
+          label {
+            font-family: "Poppins";
+            font-size: 14px;
+            font-weight: 600;
+            color: #5b3a29;
+            text-transform: uppercase;
+          }
+          .uploadBox {
+            width: 100%;
+            border: 2px dashed #d8c4b4;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            color: #7d6a5c;
+            background-color: #efebe9;
+            img {
+              width: 100%;
+              height: auto;
+              object-fit: cover;
+              border-radius: 10px;
+
+            }
+            .icon {
+              margin-top: 40px;
+              width: 22%;
+              font-size: 48px;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              color: #5b3a29;
+              background-color: #f7f5f4;
+              border-radius: 50%;
+              padding: 20px 0px;
+            }
+            p {
+              font-family: "Nunito";
+              font-size: 18px;
+              font-weight: 800;
+              color: #5b3a29;
+            }
+            span {
+              width: 80%;
+              font-family: "Nunito";
+              font-size: 16px;
+              font-weight: 400;
+              color: #5b3a29;
+              margin-bottom: 20px;
+              line-height: 23px;
+            }
+            .browseBtn {
+              margin-top: 10px;
+              background: #5b3a29;
+              color: #fff;
+              padding: 8px 16px;
+              border-radius: 8px;
+              cursor: pointer;
+              display: inline-block;
+              span {
+                color: white;
+                cursor: pointer;
+              }
+            }
+            p {
+              font-family: "Nunito";
+              font-size: 12px;
+              font-weight: 400;
+              color: #bba395;
+              margin-top: 15px;
+              margin-bottom: 25px;
+            }
+          }
+        }
+
+       
       }
+       .buttons {
+          margin-top: 24px;
+          display: flex;
+          justify-content: flex-end;
+          gap: 16px;
+        }
+
+        .cancel {
+          background: transparent;
+          border: none;
+          color: #5b3a29;
+          cursor: pointer;
+          transition: 0.5s ease;
+          padding: 10px 25px;
+          border-radius: 12px;
+          &:hover{
+            color: #f7f5f4;
+            background-color: #5b3a29;
+
+          }
+        }
+
+        .save {
+          background: #5b3a29;
+          color: #fff;
+          padding: 10px 22px;
+          border-radius: 12px;
+          border: none;
+          cursor: pointer;
+          transition: 0.5s ease;
+          &:hover{
+            background-color: transparent;
+            color: #5b3a29;
+          }
+        }
     }
   }
-}
-
-
-
-.row {
-  display: flex;
-  gap: 16px;
-}
-
-.right {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  label {
-    font-size: 13px;
-    font-weight: 600;
-    color: #5b3a29;
-  }
-}
-
-.uploadBox {
-  border: 2px dashed #d8c4b4;
-  border-radius: 14px;
-  padding: 20px;
-  text-align: center;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 10px;
-  color: #7d6a5c;
-background-color: #EFEBE9;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 10px;
-  }
-}
-
-.icon {
-  font-size: 32px;
-}
-
-.browseBtn {
-  margin-top: 8px;
-  background: #5b3a29;
-  color: #fff;
-  padding: 8px 16px;
-  border-radius: 8px;
-  cursor: pointer;
-  display: inline-block;
-  button {
-    color: white;
-  }
-}
-
-// small {
-//   font-size: 11px;
-//   opacity: 0.7;
-// }
-
-.buttons {
-  margin-top: 24px;
-  display: flex;
-  justify-content: flex-end;
-  gap: 16px;
-}
-
-.cancel {
-  background: transparent;
-  border: none;
-  color: #5b3a29;
-  cursor: pointer;
-}
-
-.save {
-  background: #5b3a29;
-  color: #fff;
-  padding: 10px 22px;
-  border-radius: 10px;
-  border: none;
-  cursor: pointer;
 }

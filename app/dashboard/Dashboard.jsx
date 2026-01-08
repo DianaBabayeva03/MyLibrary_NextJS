@@ -1,8 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
 import styles from "./Dashboard.module.scss";
+import { useRouter } from "next/navigation";
 
 export default function Dashboard() {
+
+  const router = useRouter();
+
   const [userName, setUserName] = useState("");
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem("user"));
@@ -108,7 +112,7 @@ export default function Dashboard() {
             <p>Here's a look at your personal library.</p>
           </div>
           <div className={styles.addBook}>
-            <button>+ Add a New Book</button>
+            <button onClick={()=>router.push("./addnewbook")}>+ Add a New Book</button>
           </div>
         </div>
       </section>

@@ -30,7 +30,7 @@ export default function Header(){
                     <div className={styles.line}></div>
                     <div className={styles.myProfile}>
                         <span><FaUser /></span>
-                        <h3>My Profile</h3>
+                        <h3 onClick={()=> router.push("./myprofile")}>My Profile</h3>
                     </div>
                 </div>
             </div>

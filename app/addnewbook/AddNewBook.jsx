@@ -54,12 +54,12 @@ export default function AddNewBook() {
 
             <div className={styles.left}>
               <div className={styles.formGroup}>
-                <label>Book Title *</label>
+                <label>Book Title <span>*</span></label>
                 <input name="title" type="text" placeholder="e.g. The Great Gatsby" />
               </div>
 
               <div className={styles.formGroup}>
-                <label>Author *</label>
+                <label>Author <span>*</span></label>
                 <input name="author" type="text" placeholder="e.g. F. Scott Fitzgerald" />
               </div>
 
@@ -114,7 +114,7 @@ export default function AddNewBook() {
                     <span>Drag & drop your image here, or click to browse</span>
 
                     <label htmlFor="cover" className={styles.browseBtn}>
-                      <button>Browse Files</button>
+                      <span>Browse Files</span>
                     </label>
 
                     <p>Supported formats: JPG, PNG, WEBP</p>
