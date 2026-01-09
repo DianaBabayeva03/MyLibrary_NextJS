@@ -1,8 +1,3 @@
-// import AuthChoose from "./auth/AuthChoose";
-
-// export default function Home() {
-//   return <AuthChoose/>;
-// }
 "use client";
 
 import { useEffect, useState } from "react";

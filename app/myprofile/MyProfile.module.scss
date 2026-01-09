@@ -1,0 +1,136 @@
+body{  
+  background-color: hsl(60, 39%, 94%);
+}
+.myProfile {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 40px;
+
+  .myProfileContainer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+    .myProfileCard {
+      width: 360px;
+      background-color: #f5f5dc;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-radius: 14px;
+      box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.08);
+
+      .myProfileCardHeader {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(92, 61, 46, 0.25);
+
+        .cardImg {
+          width: 100%;
+          display: flex;
+          justify-content: center;
+
+          img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #5c3d2e;
+          }
+        }
+
+        .profileCardTitle {
+          text-align: center;
+
+          h3 {
+            font-family: "Poppins", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #5c3d2e;
+          }
+
+          span {
+            font-family: "Nunito", sans-serif;
+            font-size: 15px;
+            color: #7a635b;
+          }
+        }
+      }
+
+      .profileInfo {
+        width: 100%;
+        margin-top: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        .infoRow {
+          width: 100%;
+          display: flex;
+          justify-content: space-between;
+          padding-bottom: 10px;
+          border-bottom: 1px solid rgba(92, 61, 46, 0.2);
+
+          span:first-child {
+            font-family: "Nunito", sans-serif;
+            font-size: 14px;
+            color: #7a635b;
+          }
+
+          span:last-child {
+            font-family: "Poppins", sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #5c3d2e;
+          }
+        }
+      }
+
+      .profileActions {
+        width: 100%;
+        margin-top: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        button {
+          width: 100%;
+          padding: 12px 0;
+          border-radius: 8px;
+          font-family: "Poppins", sans-serif;
+          font-size: 14px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+        }
+
+        .editBtn {
+          background-color: #8b6b5c;
+          color: #fff;
+          border: none;
+
+          &:hover {
+            background-color: #755446;
+          }
+        }
+
+        .logoutBtn {
+          background-color: transparent;
+          border: 1px solid #5c3d2e;
+          color: #5c3d2e;
+
+          &:hover {
+            background-color: #5c3d2e;
+            color: #fff;
+          }
+        }
+      }
+    }
+  }
+}

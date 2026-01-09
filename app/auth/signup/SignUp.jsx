@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
+import axios from "axios";
 import styles from "./SignUp.module.scss";
 
 export default function SignUp() {
@@ -43,71 +44,100 @@ export default function SignUp() {
                 .oneOf([Yup.ref("password")], "Şifrələr uyğun gəlmir")
                 .required("Şifrəni təsdiqləyin"),
             })}
-            onSubmit={(values) => {
-              console.log("Register data:", values);
-              // axios.post("/api/register", values)
+            onSubmit={async (values, { setSubmitting, resetForm }) => {
+              try {
+                const payload = {
+                  name: values.nickname,
+                  email: values.email,
+                  password: values.password,
+                  confirmPassword: values.confirmPassword,
+                  birthday: values.birthDate, // YYYY-MM-DD formatı
+                };
+
+                const { data } = await axios.post(
+                  "http://localhost:5000/readora/users/signup",
+                  payload,
+                  { withCredentials: true }
+                );
+
+                console.log("Signup success:", data);
+
+                router.push("/auth/signin"); // qeydiyyatdan sonra login page
+                resetForm();
+              } catch (error) {
+                console.log("Signup error:", error.response?.data || error.message);
+                alert(error.response?.data?.message || "Qeydiyyat zamanı xəta baş verdi");
+              } finally {
+                setSubmitting(false);
+              }
             }}
           >
-            <Form className={styles.registerForm}>
-              <div className={styles.formDiv}>
-                <Field
-                  className={styles.field}
-                  type="email"
-                  name="email"
-                  placeholder="Email"
-                />
-                <ErrorMessage name="email" component="p" />
-              </div>
+            {({ isSubmitting }) => (
+              <Form className={styles.registerForm}>
+                <div className={styles.formDiv}>
+                  <Field
+                    className={styles.field}
+                    type="email"
+                    name="email"
+                    placeholder="Email"
+                  />
+                  <ErrorMessage name="email" component="p" />
+                </div>
 
-              <div className={styles.formDiv}>
-                <Field
-                  className={styles.field}
-                  name="nickname"
-                  placeholder="Nickname"
-                />
-                <ErrorMessage name="nickname" component="p" />
-              </div>
+                <div className={styles.formDiv}>
+                  <Field
+                    className={styles.field}
+                    name="nickname"
+                    placeholder="Nickname"
+                  />
+                  <ErrorMessage name="nickname" component="p" />
+                </div>
 
-              <div className={styles.formDiv}>
-                <Field
-                  className={styles.field}
-                  type="date"
-                  name="birthDate"
-                />
-                <ErrorMessage name="birthDate" component="p" />
-              </div>
+                <div className={styles.formDiv}>
+                  <Field
+                    className={styles.field}
+                    type="date"
+                    name="birthDate"
+                  />
+                  <ErrorMessage name="birthDate" component="p" />
+                </div>
 
-              <div className={styles.formDiv}>
-                <Field
-                  className={styles.field}
-                  type="password"
-                  name="password"
-                  placeholder="Şifrə"
-                />
-                <ErrorMessage name="password" component="p" />
-              </div>
+                <div className={styles.formDiv}>
+                  <Field
+                    className={styles.field}
+                    type="password"
+                    name="password"
+                    placeholder="Şifrə"
+                  />
+                  <ErrorMessage name="password" component="p" />
+                </div>
 
-              <div className={styles.formDiv}>
-                <Field
-                  className={styles.field}
-                  type="password"
-                  name="confirmPassword"
-                  placeholder="Şifrəni təsdiqləyin"
-                />
-                <ErrorMessage name="confirmPassword" component="p" />
-              </div>
+                <div className={styles.formDiv}>
+                  <Field
+                    className={styles.field}
+                    type="password"
+                    name="confirmPassword"
+                    placeholder="Şifrəni təsdiqləyin"
+                  />
+                  <ErrorMessage name="confirmPassword" component="p" />
+                </div>
 
-              <button type="submit" className={styles.submitButton}>
-                Qeydiyyatdan keç
-              </button>
+                <button
+                  type="submit"
+                  className={styles.submitButton}
+                  disabled={isSubmitting}
+                >
+                  Qeydiyyatdan keç
+                </button>
 
-              <p className={styles.bottomText}>
-                Hesabınız var?{" "}
-                <a href="#" onClick={() => router.push("/auth/signin")}>
-                  Daxil ol
-                </a>
-              </p>
-            </Form>
+                <p className={styles.bottomText}>
+                  Hesabınız var?{" "}
+                  <a href="#" onClick={() => router.push("/auth/signin")}>
+                    Daxil ol
+                  </a>
+                </p>
+              </Form>
+            )}
           </Formik>
         </div>
       </div>
