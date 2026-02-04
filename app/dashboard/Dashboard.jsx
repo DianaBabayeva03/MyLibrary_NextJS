@@ -2,105 +2,47 @@
 import { useEffect, useState } from "react";
 import styles from "./Dashboard.module.scss";
 import { useRouter } from "next/navigation";
+import axios from "axios";
 
 export default function Dashboard() {
 
   const router = useRouter();
 
   const [userName, setUserName] = useState("");
+  const [books, setBooks] = useState([]);
+
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem("user"));
     if (user) {
       setUserName(user.name);
     }
+
+    const fetchBooks = async () => {
+      try {
+        const {data} = await axios.get("http://localhost:5000/readora/books/getUserBooks",
+          {
+            withCredentials: true,
+          }
+        )
+        setBooks(data);
+      } catch (err) {
+        console.log(err.response?.data || err.message);
+        
+      }
+    };
+    fetchBooks();
   }, []);
 
-  // Mock Books
-  const books = [
-    {
-      id: 1,
-      title: "The Hobbit",
-      author: "J.R.R. Tolkien",
-      cover: "https://m.media-amazon.com/images/I/81uEDUfKBZL.jpg",
-      genre: "Fantasy",
-      read: true,
-      addedAt: "2026-01-01",
-    },
-    {
-      id: 2,
-      title: "Dune",
-      author: "Frank Herbert",
-      cover: "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1555447414i/44767458.jpg",
-      genre: "Science Fiction",
-      read: true,
-      addedAt: "2026-01-02",
-    },
-    {
-      id: 3,
-      title: "Pride and Prejudice",
-      author: "Jane Austen",
-      cover: "https://images.penguinrandomhouse.com/cover/9780593622452",
-      genre: "Romance",
-      read: false,
-      addedAt: "2026-01-03",
-    },
-    {
-      id: 4,
-      title: "1984",
-      author: "George Orwell",
-      cover: "https://i.dr.com.tr/cache/500x400-0/originals/0001904165001-1.jpg",
-      genre: "Dystopian",
-      read: false,
-      addedAt: "2026-01-04",
-    },
-    {
-      id: 5,
-      title: "Harry Potter",
-      author: "J.K. Rowling",
-      cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3TO70YgJzFlvu80yyvff78mDUESHFYolpRw&s",
-      genre: "Fantasy",
-      read: true,
-      addedAt: "2026-01-05",
-    },
-    {
-      id: 6,
-      title: "The Martian",
-      author: "Andy Weir",
-      cover: "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1413706054i/18007564.jpg",
-      genre: "Science Fiction",
-      read: false,
-      addedAt: "2026-01-06",
-    },
-    {
-      id: 7,
-      title: "Amok",
-      author: "Stefan Zweig",
-      cover: "https://m.media-amazon.com/images/I/91impn9PpTL._UF1000,1000_QL80_.jpg",
-      genre: "Psychological Fiction",
-      read: true,
-      addedAt: "2026-01-07",
-    },
-    {
-      id: 8,
-      title: "The Psychiatrist",
-      author: "Wulf Dorn",
-      cover: "https://m.media-amazon.com/images/I/61z7mkVvItL._AC_UF1000,1000_QL80_.jpg",
-      genre: "Psychological Thriller",
-      read: false,
-      addedAt: "2026-01-08",
-    },
-  ];
-
   const recentlyAddedBooks = books.sort(
-    (a, b) => new Date(b.addedAt) - new Date(a.addedAt)
+    (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
   ).slice(0,6); //men ancaq 6 dene kitabi gormek isteyirem son elave olunanlarda
 
   const totalBooks = books.length;
-  const totalAuthors = new Set(books.map(book => book.author)).size;
-  const totalGenres = new Set(books.map(book => book.genre)).size;
+  const totalAuthors = new Set(books.map(book => book.bookAuthor)).size;
+  const totalGenres = new Set(books.map(book => book.bookGenre)).size;
   const totalsBooksRaeds = books.filter(book => book.read).length;
 
-  const genreCounts = books.reduce((acc, b) => { acc[b.genre] = (acc[b.genre]||0)+1; return acc; }, {});
+  const genreCounts = books.reduce((acc, b) => { acc[b.bookGenre] = (acc[b.bookGenre]||0)+1; return acc; }, {});
   const topGenres = Object.entries(genreCounts).map(([genre,count])=>({genre,percent:Math.round(count/totalBooks*100)}));
 
   return (
@@ -124,13 +66,13 @@ export default function Dashboard() {
             <h2>Recently Added Books</h2>
             <div className={styles.booksCards}>
               {recentlyAddedBooks.map(book => (
-                <div key={book.id} className={styles.bookCard}>
+                <div key={book._id} className={styles.bookCard}>
                   <div className={styles.bookCardImg}>
-                    <img src={book.cover} alt={book.title} />
+                    <img src={book.bookCover} alt={book.bookTitle} />
                   </div>
                   <div className={styles.bookCardText}>
-                    <h3>{book.title}</h3>
-                    <span>{book.author}</span>
+                    <h3>{book.bookTitle}</h3>
+                    <span>{book.bookAuthor}</span>
                   </div>
                 </div>
               ))}
