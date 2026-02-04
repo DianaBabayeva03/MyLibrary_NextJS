@@ -11,7 +11,7 @@ export default function Dashboard() {
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem("user"));
     if (user) {
-      setUserName(user.username);
+      setUserName(user.name);
     }
   }, []);
 
