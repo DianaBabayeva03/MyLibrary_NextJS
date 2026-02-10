@@ -1,0 +1,11 @@
+@import "../styles/variables.scss";
+
+.progress {
+  background: $card;
+  padding: 16px;
+  border-radius: $radius;
+
+  input {
+    width: 100%;
+  }
+}

@@ -5,6 +5,8 @@ import styles from "./Library.module.scss";
 import StarRating from "@/components/ui/rating/StarRating";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { useRouter } from "next/navigation";
+// import Link from "next/link";
 
 export default function Library() {
 
@@ -12,7 +14,7 @@ export default function Library() {
   const [books, setBooks] = useState([]);
   const [search, setSearch] = useState("");
   const [sortType, setSortType] = useState("");
-
+ const router = useRouter();
 
   useEffect(() => {
     const fetchBooks = async () => {
@@ -89,7 +91,7 @@ export default function Library() {
               const starValue = book.bookRating || 0;
 
               return (
-                <div key={book._id} className={styles.libraryBookCard}>
+                <div onClick={() => router.push(`/bookdetails/${book._id}`)} key={book._id} className={styles.libraryBookCard}>
                   <div className={styles.bookImg}>
                     <img src={book.bookCover} alt={book.bookTitle} />
                   </div>

@@ -40,7 +40,7 @@ export default function Dashboard() {
   const totalBooks = books.length;
   const totalAuthors = new Set(books.map(book => book.bookAuthor)).size;
   const totalGenres = new Set(books.map(book => book.bookGenre)).size;
-  const totalsBooksRaeds = books.filter(book => book.read).length;
+  const totalsBooksRaeds = books.filter(book => book.bookStatus === "read").length;
 
   const genreCounts = books.reduce((acc, b) => { acc[b.bookGenre] = (acc[b.bookGenre]||0)+1; return acc; }, {});
   const topGenres = Object.entries(genreCounts).map(([genre,count])=>({genre,percent:Math.round(count/totalBooks*100)}));

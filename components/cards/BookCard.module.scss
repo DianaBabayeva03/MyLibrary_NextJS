@@ -1,0 +1,33 @@
+
+.card {
+  background: $card;
+  padding: 20px;
+  border-radius: $radius;
+  text-align: center;
+
+  img {
+    width: 100%;
+    border-radius: 8px;
+  }
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+
+  button {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px;
+    cursor: pointer;
+    color: $muted;
+  }
+
+  .active {
+    background: $primary;
+    color: white;
+    border-radius: 20px;
+  }
+}

@@ -1,0 +1,289 @@
+// /* Dəyişənlər - Rəng Palitrası (Şəkildən götürülmüş) */
+$bg-color: #f5f5dc;
+$card-bg: #e9e4d8;
+$text-dark: #3d2b1f;
+$text-light: #6b4f3a;
+$accent-brown: #8d5e41; /* Düymələr və ulduzlar üçün */
+$accent-blue: #2d7aff; /* Progress bar nöqtəsi */
+$border-radius: 12px;
+$font-family-poppins: "Poppins";
+
+.booksDetailBox {
+  background-color: $bg-color;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  .detailRoute {
+    width: 70%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin: 30px 0;
+    font-family: $font-family-poppins;
+    h5 {
+      font-size: 18px;
+      font-weight: 500;
+      color: $text-light;
+      span {
+        color: rgba($text-dark, 0.5);
+      }
+    }
+  }
+  .bookDetail {
+    padding-bottom: 40px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: $text-dark;
+    font-family: $font-family-poppins;
+    .bookDetailContainer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      width: 70%;
+      @media (max-width: 900px) {
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      .bookDetailLeftSide {
+        width: 30%;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        .bookDetailsCover {
+          width: 100%;
+          height: 450px;
+          background-color: #e0ded5;
+          border-radius: $border-radius;
+          overflow: hidden;
+          box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.05);
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+        }
+        .statusRead {
+          display: flex;
+          justify-content: space-between;
+          background-color: #efece3;
+          padding: 5px;
+          border-radius: 10px;
+          span {
+            flex: 1;
+            text-align: center;
+            padding: 8px 0;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s;
+
+            &:hover {
+              background-color: rgba(255, 255, 255, 0.5);
+            }
+            /* Aktiv class əlavə etsəniz belə olacaq (nümunə üçün ikincini seçirik) */
+            &:nth-child(2) {
+              background-color: #fff;
+              box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            }
+          }
+        }
+        .readingProgress {
+          background-color: $card-bg;
+          padding: 20px;
+          border-radius: $border-radius;
+
+          h6 {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 15px;
+          }
+          input[type="range"] {
+            width: 100%;
+            height: 6px;
+            background: #dcdad0;
+            border-radius: 5px;
+            outline: none;
+            appearance: none;
+            margin-bottom: 10px;
+            &::-webkit-slider-thumb {
+              appearance: none;
+              width: 18px;
+              height: 18px;
+              border-radius: 50%;
+              background: $accent-blue;
+              cursor: pointer;
+              border: 2px solid white;
+              box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            }
+          }
+          span {
+            display: block;
+            font-size: 13px;
+            color: $text-light;
+            margin-top: 5px;
+            display: flex;
+            justify-content: space-between;
+            /* "Yenilə" yazısı üçün sağ tərəfə class verə bilərsiniz, 
+           hələlik span içindəki mətni düzəldirik */
+            &:after {
+              content: "Yenilə";
+              color: $accent-brown;
+              font-weight: bold;
+              cursor: pointer;
+            }
+          }
+        }
+        .bookRating {
+          background-color: $card-bg;
+          padding: 20px;
+          border-radius: $border-radius;
+          h6 {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 10px;
+          }
+          span {
+            font-size: 24px;
+            color: #a84e32; // Ulduz rəngi
+            letter-spacing: 5px;
+          }
+        }
+        .bookCRUD {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+
+          button {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dcdad0;
+            background-color: transparent;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: $text-dark;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+            &:hover {
+              background-color: #efece3;
+            }
+            &.removeBtn {
+              color: #b94a48;
+              border-color: rgba(185, 74, 72, 0.2);
+              &:hover {
+                background-color: rgba(185, 74, 72, 0.05);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .bookDetailRightSide {
+      width: 63%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      font-family: $font-family-poppins;
+      .bookTitle {
+        margin-bottom: 30px;
+        h1 { 
+          font-size: 36px;
+          line-height: 1.1;
+          font-weight: 700;
+        //   margin-bottom: 8px;
+          color: $text-dark;
+        }
+        h4 {
+          font-size: 18px;
+          font-weight: 500;
+          color: $text-light;
+          margin-bottom: 15px;
+          font-family: "Nunito";
+        }
+        .genres {
+          display: flex;
+          gap: 10px;
+          flex-wrap: wrap;
+          span {
+            background-color: #eceae0;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #7a6b61;
+          }
+        }
+      }
+      .notes {
+        margin-bottom: 40px;
+        .arrow{
+            height: 1px;
+            width: 100%;
+            background-color: #3d2b1f2e;
+        }
+        h3 {
+          font-size: 20px;
+          font-weight: 800;
+          margin-bottom: 10px;
+          font-family: $font-family-poppins;
+        }
+        p {
+          font-size: 16px;
+          line-height: 1.8;
+          color: $text-dark;
+          opacity: 0.9;
+          margin-top: 15px;
+        }
+      }
+      .details {
+        width: 100%;
+        padding-top: 15px;
+        .arrow{
+            height: 1px;
+            width: 100%;
+            background-color: #3d2b1f2e;
+            margin-bottom: 15px;
+        }
+        h3 {
+          font-size: 20px;
+          font-weight: 800;
+          margin-bottom: 10px;
+          font-family: $font-family-poppins;
+        }
+
+        .detail {
+          display: grid;
+          grid-template-columns: 200px 1fr;
+          margin-bottom: 15px;
+          font-size: 15px;
+
+          h6 {
+            font-weight: 700;
+            color: $text-dark;
+          }
+
+          span {
+            color: $text-light;
+          }
+
+          @media (max-width: 600px) {
+            grid-template-columns: 1fr;
+            gap: 5px;
+          }
+        }
+      }
+    }
+  }
+}

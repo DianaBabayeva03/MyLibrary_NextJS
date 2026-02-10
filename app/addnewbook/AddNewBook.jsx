@@ -200,6 +200,7 @@ export default function AddNewBook() {
     bookYear: "",
     isbnCode: "",
     notes: "",
+    bookStatus: "",
     bookCover: "", // backend default URL istifadə edəcək
   });
   
@@ -291,8 +292,10 @@ export default function AddNewBook() {
                 <label>ISBN Code</label>
                 <input name="isbnCode" onChange={handleChange} type="text" placeholder="978-0-00-000000-0" />
               </div>
-              <div className={styles.formGroup}>
-                <label>Rating</label>
+
+              <div className={styles.row}>
+                <div className={styles.formGroup}>
+                  <label>Rating</label>
                 <select name="bookRating" value={formData.bookRating} onChange={handleChange}>
                   <option value={0}>0</option>
                   <option value={1}>1</option>
@@ -301,6 +304,18 @@ export default function AddNewBook() {
                   <option value={4}>4</option>
                   <option value={5}>5</option>
                 </select>
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label htmlFor="">Status</label>
+                  <select name="bookStatus" value={formData.bookRating} onChange={handleChange}>
+                  <option value="">Kitab statusunu seç</option>
+                  <option value="willRead">Oxuyacağam</option>
+                  <option value="read">Oxudum</option>
+                  <option value="reading">Oxuyuram</option>
+                  <option value="abandoned">Yarıda buraxdım</option>
+                </select>
+                </div>
               </div>
               <div className={styles.formGroup}>
                 <label>Synopsis / Notes</label>
