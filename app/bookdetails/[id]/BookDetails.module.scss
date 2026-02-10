@@ -1,10 +1,9 @@
-// /* Dəyişənlər - Rəng Palitrası (Şəkildən götürülmüş) */
 $bg-color: #f5f5dc;
 $card-bg: #e9e4d8;
 $text-dark: #3d2b1f;
 $text-light: #6b4f3a;
-$accent-brown: #8d5e41; /* Düymələr və ulduzlar üçün */
-$accent-blue: #2d7aff; /* Progress bar nöqtəsi */
+$accent-brown: #8d5e41;
+$accent-blue: #2d7aff; //progressbar uchun
 $border-radius: 12px;
 $font-family-poppins: "Poppins";
 
@@ -26,6 +25,7 @@ $font-family-poppins: "Poppins";
       font-size: 18px;
       font-weight: 500;
       color: $text-light;
+      cursor: pointer;
       span {
         color: rgba($text-dark, 0.5);
       }
@@ -48,7 +48,6 @@ $font-family-poppins: "Poppins";
         flex-direction: column;
         gap: 30px;
       }
-
       .bookDetailLeftSide {
         width: 30%;
         display: flex;
@@ -82,22 +81,19 @@ $font-family-poppins: "Poppins";
             cursor: pointer;
             border-radius: 8px;
             transition: all 0.2s;
-
             &:hover {
               background-color: rgba(255, 255, 255, 0.5);
             }
-            /* Aktiv class əlavə etsəniz belə olacaq (nümunə üçün ikincini seçirik) */
-            &:nth-child(2) {
-              background-color: #fff;
-              box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-            }
+          }
+          .active {
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
           }
         }
         .readingProgress {
           background-color: $card-bg;
           padding: 20px;
           border-radius: $border-radius;
-
           h6 {
             font-size: 16px;
             font-weight: 800;
@@ -129,8 +125,6 @@ $font-family-poppins: "Poppins";
             margin-top: 5px;
             display: flex;
             justify-content: space-between;
-            /* "Yenilə" yazısı üçün sağ tərəfə class verə bilərsiniz, 
-           hələlik span içindəki mətni düzəldirik */
             &:after {
               content: "Yenilə";
               color: $accent-brown;
@@ -148,17 +142,11 @@ $font-family-poppins: "Poppins";
             font-weight: 800;
             margin-bottom: 10px;
           }
-          span {
-            font-size: 24px;
-            color: #a84e32; // Ulduz rəngi
-            letter-spacing: 5px;
-          }
         }
         .bookCRUD {
           display: flex;
           flex-direction: column;
           gap: 10px;
-
           button {
             width: 100%;
             padding: 12px;
@@ -177,6 +165,9 @@ $font-family-poppins: "Poppins";
             &:hover {
               background-color: #efece3;
             }
+            span {
+              font-size: 20px;
+            }
             &.removeBtn {
               color: #b94a48;
               border-color: rgba(185, 74, 72, 0.2);
@@ -188,7 +179,6 @@ $font-family-poppins: "Poppins";
         }
       }
     }
-
     .bookDetailRightSide {
       width: 63%;
       display: flex;
@@ -198,11 +188,10 @@ $font-family-poppins: "Poppins";
       font-family: $font-family-poppins;
       .bookTitle {
         margin-bottom: 30px;
-        h1 { 
+        h1 {
           font-size: 36px;
           line-height: 1.1;
           font-weight: 700;
-        //   margin-bottom: 8px;
           color: $text-dark;
         }
         h4 {
@@ -228,10 +217,10 @@ $font-family-poppins: "Poppins";
       }
       .notes {
         margin-bottom: 40px;
-        .arrow{
-            height: 1px;
-            width: 100%;
-            background-color: #3d2b1f2e;
+        .arrow {
+          height: 1px;
+          width: 100%;
+          background-color: #3d2b1f2e;
         }
         h3 {
           font-size: 20px;
@@ -250,11 +239,11 @@ $font-family-poppins: "Poppins";
       .details {
         width: 100%;
         padding-top: 15px;
-        .arrow{
-            height: 1px;
-            width: 100%;
-            background-color: #3d2b1f2e;
-            margin-bottom: 15px;
+        .arrow {
+          height: 1px;
+          width: 100%;
+          background-color: #3d2b1f2e;
+          margin-bottom: 15px;
         }
         h3 {
           font-size: 20px;
@@ -262,7 +251,6 @@ $font-family-poppins: "Poppins";
           margin-bottom: 10px;
           font-family: $font-family-poppins;
         }
-
         .detail {
           display: grid;
           grid-template-columns: 200px 1fr;
@@ -273,11 +261,9 @@ $font-family-poppins: "Poppins";
             font-weight: 700;
             color: $text-dark;
           }
-
           span {
             color: $text-light;
           }
-
           @media (max-width: 600px) {
             grid-template-columns: 1fr;
             gap: 5px;

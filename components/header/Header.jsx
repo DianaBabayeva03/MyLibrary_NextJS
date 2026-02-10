@@ -2,7 +2,7 @@
 import { LuBook } from "react-icons/lu";
 import styles from "./Header.module.scss";
 import { FaSearch } from "react-icons/fa";
-import { FaUser } from "react-icons/fa6";
+import { FaBahtSign, FaUser } from "react-icons/fa6";
 import { useRouter } from "next/navigation";
 
 export default function Header(){
@@ -17,9 +17,11 @@ export default function Header(){
                 </div>
                 <nav className={styles.navBar}>
                     <ul>
-                        <li onClick={()=> router.push("/dashboard")}>Əsas səhifə</li>
-                        <li onClick={() => router.push("/library")}>Kitabxanam</li>
-                        <li onClick={()=> router.push("/addnewbook")}>Kitab Əlavə Et</li>
+                        <li onClick={()=> router.push("/dashboard")}>Home</li>
+                        <li onClick={() => router.push("/library")}>Library</li>
+                        <li onClick={()=> router.push("/addnewbook")}>Add a Book</li>
+                        {/* quotes sehifesine router qoy ve page-i ishle */}
+                        <li>Quotes</li> 
                     </ul>
                 </nav>
                 <div className={styles.profileBox}>

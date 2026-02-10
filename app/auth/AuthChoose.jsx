@@ -39,28 +39,28 @@ export default function AuthChoose() {
             <h1>Readora</h1>
           </div>
           <div className={styles.authChooseMain}>
-            <h1>Sizin Şəxsi Kitabxananız Sizi Gözləyir</h1>
+            <h1>Your Personal Library Is Waiting For You</h1>
             <p>
-              Oxuma səyahətinizi təşkil edin. Kataloqlaşdırın, izləyin və yeni
-              kitablar kəşf edin - hamısı bir yerdə.
+              Organize your reading journey. Catalog, track, and discover 
+              new books - all in one place.
             </p>
             <div className={styles.authChooseMainButtons}>
               <button
                 onClick={() => router.push("auth/signup")}
                 className={styles.authChooseBtnRegister}
               >
-                Qeydiyyatdan Keç
+                Register
               </button>
               <button
                 onClick={() => router.push("auth/signin")}
                 className={styles.authChooseBtnLogin}
               >
-                Daxil Ol
+                Login
               </button>
             </div>
           </div>
           <div className={styles.authChooseFooter}>
-            <p>© 2025 Readora. Bütün hüquqlar qorunur.</p>
+            <p>© 2026 Readora. All rights reserved..</p>
           </div>
         </div>
       </div>

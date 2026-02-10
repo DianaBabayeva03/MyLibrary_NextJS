@@ -13,8 +13,8 @@ export default function SignUp() {
     <div className={styles.signUp}>
       <div className={styles.signUpContainer}>
         <div className={styles.signUpForm}>
-          <h1>Yeni hesab yarat</h1>
-          <p className="description">Kitab kolleksiyanızı idarə etməyə başlayın.</p>
+          <h1>Create a new account</h1>
+          <p className="description">Start managing your book collection.</p>
 
           <Formik
             initialValues={{
@@ -107,7 +107,7 @@ export default function SignUp() {
                     className={styles.field}
                     type="password"
                     name="password"
-                    placeholder="Şifrə"
+                    placeholder="Password"
                   />
                   <ErrorMessage name="password" component="p" />
                 </div>
@@ -117,7 +117,7 @@ export default function SignUp() {
                     className={styles.field}
                     type="password"
                     name="confirmPassword"
-                    placeholder="Şifrəni təsdiqləyin"
+                    placeholder="Confirm Password"
                   />
                   <ErrorMessage name="confirmPassword" component="p" />
                 </div>
@@ -127,13 +127,13 @@ export default function SignUp() {
                   className={styles.submitButton}
                   disabled={isSubmitting}
                 >
-                  Qeydiyyatdan keç
+                  Register
                 </button>
 
                 <p className={styles.bottomText}>
-                  Hesabınız var?{" "}
+                  Do you have an account?{" "}
                   <a href="#" onClick={() => router.push("/auth/signin")}>
-                    Daxil ol
+                    Login
                   </a>
                 </p>
               </Form>

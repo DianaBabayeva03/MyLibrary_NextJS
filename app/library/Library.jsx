@@ -1,4 +1,5 @@
 "use client";
+
 import { FaSearch} from "react-icons/fa";
 import { IoIosArrowDown } from "react-icons/io";
 import styles from "./Library.module.scss";
@@ -6,15 +7,16 @@ import StarRating from "@/components/ui/rating/StarRating";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useRouter } from "next/navigation";
+import { toast, ToastContainer } from "react-toastify";
 // import Link from "next/link";
 
 export default function Library() {
 
-    //rating hissesini fix ele
+  //rating hissesini fix ele
   const [books, setBooks] = useState([]);
   const [search, setSearch] = useState("");
   const [sortType, setSortType] = useState("");
- const router = useRouter();
+  const router = useRouter();
 
   useEffect(() => {
     const fetchBooks = async () => {
@@ -27,7 +29,7 @@ export default function Library() {
         setBooks(data);
       } catch (err) {
         console.log(err.response?.data || err.message);
-        alert("kitablari getirerken xeta bash verdi");
+        toast.error("kitablari getirerken xeta bash verdi");
       }
     };
     fetchBooks();
@@ -56,13 +58,21 @@ export default function Library() {
     }
     return 0
   })
-  
 
   return (
     <>
       <main className={styles.libraryContent}>
+        <ToastContainer
+          position="top-right" 
+          autoClose={3000} 
+          hideProgressBar={false} 
+          closeOnClick 
+          pauseOnHover 
+          draggable 
+          theme="light" 
+        />
         <div className={styles.libraryContentContainer}>
-          <h1>Mənim Kitabxanam</h1>
+          <h1>My Library</h1>
           <div className={styles.libraryFilters}>
             <div className={styles.librarySearchBox}>
               <span>
@@ -72,13 +82,13 @@ export default function Library() {
                 type="text"
                 value={search}
                 onChange={handleSearch}
-                placeholder="Kitab adı, müəllif və ya janr üzrə axtarış..."
+                placeholder="Search by book title, author, or genre..."
               />
             </div>
             <div className={styles.librarySortBox}>
               <select value={sortType} onChange={handleSorted} >
-                <option value="new">Siralama: en son elave olunanlar</option>
-                <option value="old">Siralama: en 1ci elave olunanlar</option>
+                <option value="new">Sort by: most recently added</option>
+                <option value="old">Sort by: newest added first</option>
               </select>
               <span>
                 <IoIosArrowDown />
@@ -89,7 +99,6 @@ export default function Library() {
           <div className={styles.libraryBooksCards}>
             {searchSortData.map((book) => {
               const starValue = book.bookRating || 0;
-
               return (
                 <div onClick={() => router.push(`/bookdetails/${book._id}`)} key={book._id} className={styles.libraryBookCard}>
                   <div className={styles.bookImg}>
