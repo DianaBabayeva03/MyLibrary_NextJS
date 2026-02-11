@@ -129,7 +129,12 @@ export default function BookPage() {
         <div className={styles.bookDetailContainer}>
           <div className={styles.bookDetailLeftSide}>
             <div className={styles.bookDetailsCover}>
-              {book.bookCover && <img src={book.bookCover} alt="book cover" />}
+              {book.bookCover && <img 
+      src={book.bookCover.startsWith("http") 
+            ? book.bookCover 
+            : `http://localhost:5000${book.bookCover}`} 
+      alt={book.bookTitle} 
+    />}
             </div>
             {/* static olmayan statusbar */}
             <div className={styles.statusRead}>

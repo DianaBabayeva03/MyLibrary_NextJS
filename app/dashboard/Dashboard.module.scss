@@ -106,8 +106,8 @@
             }
             .bookCardImg {
               width: 100%;
-              // height: 320px;
-              height: auto;
+              height: 320px;
+              // height: auto;
               display: flex;
               justify-content: center;
               align-items: center;
@@ -118,7 +118,8 @@
               margin-bottom: 12px;
               img {
                 width: 100%;
-                height: 100%;
+                // height: ;
+                object-fit: cover;
               }
             }
             .bookCardText {
