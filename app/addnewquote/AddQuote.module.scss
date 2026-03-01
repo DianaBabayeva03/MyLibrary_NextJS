@@ -1,0 +1,252 @@
+.addNewQuote {
+  /* Arxa fon (Overlay) */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #e5dada;
+  padding: 20px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.addNewQuoteContainer {
+  /* Əsas Modal paneli */
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 600px;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+}
+
+.addNewQuoteText {
+  margin-bottom: 28px;
+
+  h1 {
+    font-size: 24px;
+    color: #5d4037;
+    margin: 0 0 6px 0;
+  }
+
+  p {
+    font-size: 14px;
+    color: #a1887f;
+    margin: 0;
+  }
+}
+
+.addNewQuoteCard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Ortaq Başlıq Stilləri (Kitab seçin, Sitat mətni) */
+.cardsText, .quoteText {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+
+  h4 {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #8d6e63;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  span {
+    font-size: 12px;
+    color: #bdbdbd;
+  }
+}
+
+/* Kitab Siyahısı */
+.bookCards {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+
+  /* Scrollbar dizaynı */
+  &::-webkit-scrollbar {
+    height: 4px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #e0e0e0;
+    border-radius: 4px;
+  }
+}
+
+.bookCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  min-width: 85px;
+
+  .cardImg {
+    width: 85px;
+    height: 120px;
+    background-color: #4db6ac; /* Şəkildəki yaşıl rəng */
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    // &:hover {
+    //   transform: translateY(-3px);
+    // }
+  }
+
+  h6 {
+    margin: 0;
+    font-size: 11px;
+    color: #8d6e63;
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 85px;
+  }
+}
+
+/* Sitat Mətni (Textarea) */
+.quoteBox {
+  textarea {
+    width: 100%;
+    min-height: 140px;
+    background-color: #f9f7f7;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 14px;
+    color: #5d4037;
+    resize: none;
+    outline: none;
+    line-height: 1.5;
+
+    &::placeholder {
+      color: #cfc5c2;
+      font-style: italic;
+    }
+
+    &:focus {
+      box-shadow: 0 0 0 1px #d7ccc8;
+    }
+  }
+}
+
+/* Səhifə Nömrəsi */
+.quoteDetails {
+  display: flex;
+  gap: 20px;
+
+  .quotePage {
+    flex: 1;
+
+    h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: #8d6e63;
+      margin: 0 0 8px 0;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      background-color: #f9f7f7;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      color: #5d4037;
+      outline: none;
+
+      &::placeholder {
+        color: #cfc5c2;
+      }
+      
+      &:focus {
+        box-shadow: 0 0 0 1px #d7ccc8;
+      }
+    }
+  }
+}
+
+/* Düymələr (Ləğv et / Paylaş) */
+.shareBtns {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    
+    span {
+      display: flex;
+      align-items: center;
+      font-size: 14px; /* İkon ölçüsü */
+    }
+  }
+
+  .cancel {
+    background: transparent;
+    border: none;
+    color: #8d6e63;
+    
+    &:hover {
+      color: #5d4037;
+    }
+  }
+
+  .share {
+    background-color: #8d6e63;
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(141, 110, 99, 0.2);
+    
+    &:hover {
+      background-color: #795a50;
+    }
+  }
+}
+
+.bookCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  min-width: 85px;
+  transition: all 0.2s ease;
+
+  &.selected .cardImg {
+    box-shadow: 0 0 0 1px #8d6e63, 0 8px 20px rgba(141, 110, 99, 0.4);
+    // transform: translateY(-3px);
+  }
+}

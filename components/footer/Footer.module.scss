@@ -1,7 +1,55 @@
-// footer{
-//     background-color: #F7F0E8;
+$fontFamily:"Poppins";
+$fontsColor:#F7F0E8;
 
-// }
 .readoraFooter{
-    background-color: #F7F0E8;
+    background-color: #5C3D2E;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: $fontFamily;
+    color: $fontsColor;
+    padding: 10px 0;
+    .footerContainer{
+        width: 80%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        .footerNav{
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            ul{
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 20px;
+                li{
+                    list-style: none;
+                    font-size: 16px;
+                    font-weight: 500;
+                    transition: 0.5s ease;
+                    &:hover{
+                        color: rgb(255, 255, 255);
+                        cursor: pointer;
+                    }
+                }
+            }
+        }
+        .footerInfo{
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            p{
+                font-size: 12px;
+                font-weight: 500;
+            }
+        }
+    }
 }

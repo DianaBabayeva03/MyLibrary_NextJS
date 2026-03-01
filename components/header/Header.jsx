@@ -30,7 +30,7 @@ export default function Header() {
               <li onClick={() => router.push("/library")}>Library</li>
               <li onClick={() => router.push("/addnewbook")}>Add a Book</li>
               {/* quotes sehifesine router qoy ve page-i ishle */}
-              <li>Quotes</li>
+              <li onClick={() => router.push("/quotes")}>Quotes</li>
             </ul>
           </nav>
           <div className={styles.profileBox}>

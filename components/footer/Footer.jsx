@@ -5,7 +5,7 @@ export default function Footer() {
     return(
         <footer className={styles.readoraFooter}>
             <div className={styles.footerContainer}>
-                <div>
+                <div className={styles.footerNav}>
                     <ul>
                         <li>Haqqımızda</li>
                         <li>Gizlilik</li>
@@ -13,8 +13,8 @@ export default function Footer() {
                         <li>Əlaqə</li>
                     </ul>
                 </div>
-                <div>
-                    <p>butun huquqlar qorunur</p>
+                <div className={styles.footerInfo}>
+                    <p>butun huquqlar qorunur Readora</p>
                 </div>
             </div>
         </footer>
