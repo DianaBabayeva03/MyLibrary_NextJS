@@ -242,3 +242,160 @@ body {
 // select{
 //   border: 1px solid black;
 // }
+
+/* ===== RESPONSIVE ADD NEW BOOK ===== */
+
+/* Tablet (max-width: 900px) */
+@media (max-width: 900px) {
+  .addNewBook {
+    padding: 30px 0;
+    .addNewBookContainer {
+      width: 90%;
+      .addNewBookCard {
+        padding: 25px;
+        .form {
+          flex-direction: column;
+          gap: 25px;
+
+          .left, .right {
+            width: 100%;
+          }
+
+          .row {
+            flex-direction: column;
+            gap: 15px;
+            .formGroup {
+              width: 100%;
+            }
+          }
+
+          .uploadBox {
+            padding: 20px;
+            .icon {
+              font-size: 40px;
+              width: 25%;
+              padding: 15px 0;
+            }
+            p {
+              font-size: 16px;
+            }
+            span {
+              font-size: 14px;
+            }
+            .browseBtn {
+              padding: 6px 14px;
+            }
+          }
+        }
+
+        .buttons {
+          flex-direction: column-reverse;
+          align-items: stretch;
+          gap: 10px;
+          button {
+            width: 100%;
+            padding: 12px 0;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Mobile (max-width: 576px) */
+@media (max-width: 576px) {
+  .addNewBook {
+    padding: 20px 0;
+    .addNewBookText {
+      h1 {
+        font-size: 28px;
+      }
+      p {
+        font-size: 16px;
+      }
+    }
+    .addNewBookCard {
+      padding: 20px;
+      .form {
+        gap: 20px;
+        .left {
+          gap: 15px;
+          .formGroup {
+            label {
+              font-size: 13px;
+            }
+            input,
+            textarea,
+            select {
+              font-size: 13px;
+              padding: 8px 10px;
+            }
+            textarea {
+              min-height: 80px;
+            }
+          }
+        }
+        .right {
+          gap: 8px;
+          .uploadBox {
+            padding: 15px;
+            .icon {
+              font-size: 36px;
+              width: 30%;
+            }
+            p {
+              font-size: 15px;
+            }
+            span {
+              font-size: 13px;
+            }
+            .browseBtn {
+              padding: 6px 12px;
+            }
+          }
+        }
+      }
+      .buttons {
+        flex-direction: column-reverse;
+        gap: 8px;
+        button {
+          font-size: 14px;
+          padding: 10px 0;
+        }
+      }
+    }
+  }
+}
+
+/* Extra small (max-width: 400px) */
+@media (max-width: 400px) {
+  .addNewBookCard {
+    .form {
+      gap: 15px;
+      .left {
+        gap: 12px;
+      }
+      .right {
+        .uploadBox {
+          padding: 12px;
+          .icon {
+            font-size: 32px;
+            width: 35%;
+          }
+          p {
+            font-size: 14px;
+          }
+          span {
+            font-size: 12px;
+          }
+        }
+      }
+    }
+    .buttons {
+      button {
+        padding: 8px 0;
+        font-size: 13px;
+      }
+    }
+  }
+}

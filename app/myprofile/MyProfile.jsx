@@ -1,6 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 import styles from "./MyProfile.module.scss";
+import { useAuth } from "@/context/AuthContext";
+import { useRouter } from "next/navigation";
+import axios from "axios";
 // import defaultImg from "";
 
 export default function MyProfile() {
@@ -8,6 +11,8 @@ export default function MyProfile() {
   const [email, setEmail] = useState("");
   const [image, setImage] = useState("");
   const [birthDay, setBirthDay] = useState("");
+  const {setUser} = useAuth();
+  const router = useRouter();
 
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem("user"));
@@ -40,11 +45,23 @@ export default function MyProfile() {
     return `${firstChar}${masked}${lastChar}@${domain}`;
   }
 
-  function handleLogout() {
-    localStorage.removeItem("user");
-    window.location.href = "/auth/signin";
-  }
+  // function handleLogout() {
+  //   localStorage.removeItem("user");
+  //   window.location.href = "/auth/signin";
+  // }
 
+  const handleLogout = async () => {
+    try {
+      await axios.post("http://localhost:5000/readora/users/logout", {},
+      {withCredentials: true});
+      setUser(null);
+      localStorage.removeItem("user");
+      router.push("/auth/signin");
+    } catch (error) {
+      console.log(error);
+      
+    }
+  }
   return (
     <main className={styles.myProfile}>
       <div className={styles.myProfileContainer}>
@@ -85,7 +102,7 @@ export default function MyProfile() {
           </div>
 
           <div className={styles.profileActions}>
-            <button className={styles.editBtn}>Edit Profile</button>
+            <button className={styles.editBtn} onClick={() => router.push("/myprofile/edit")}>Edit Profile</button>
             <button className={styles.logoutBtn} onClick={handleLogout}>
               Log Out
             </button>

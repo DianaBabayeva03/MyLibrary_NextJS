@@ -66,6 +66,7 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
+    gap: 10px;
     .content {
       width: 65%;
       display: flex;
@@ -298,6 +299,290 @@
         .sidebarContainer {
           h2 {
             font-size: 22px;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* ===== RESPONSIVE DASHBOARD ===== */
+
+/* Tablet (768px - 1024px) */
+@media screen and (max-width: 1024px) {
+  .welcome {
+    .welcomeContainer {
+      width: 90%;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+
+      .welcomeUser {
+        width: 100%;
+        h1 {
+          font-size: 32px;
+        }
+        p {
+          font-size: 16px;
+        }
+      }
+
+      .addBook {
+        width: 100%;
+        justify-content: flex-start;
+        button {
+          padding: 10px 20px;
+          font-size: 15px;
+        }
+      }
+    }
+  }
+
+  .recentlyAddedBooks {
+    .recentlyAddedBooksContainer {
+      width: 95%;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+
+      .content {
+        width: 100%;
+
+        .contentContainer {
+          align-items: center;
+          h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+          }
+
+          .booksCards {
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+
+            .bookCard {
+              .bookCardImg {
+                height: 260px;
+              }
+
+              .bookCardText {
+                h3 {
+                  font-size: 16px;
+                }
+                span {
+                  font-size: 13px;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .sidebar {
+        width: 100%;
+
+        .sidebarContainer {
+          h2 {
+            font-size: 22px;
+          }
+
+          .total {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+
+            .totalCard {
+              h3 {
+                font-size: 28px;
+              }
+              span {
+                font-size: 13px;
+              }
+            }
+          }
+
+          .topGenres {
+            h2 {
+              font-size: 20px;
+            }
+
+            .genreItem {
+              .genreHeader {
+                font-size: 14px;
+              }
+              .genreBar {
+                height: 8px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Mobile (up to 767px) */
+@media screen and (max-width: 767px) {
+  .welcome {
+    .welcomeContainer {
+      width: 95%;
+      gap: 15px;
+
+      .welcomeUser {
+        h1 {
+          font-size: 28px;
+        }
+        p {
+          font-size: 14px;
+        }
+      }
+
+      .addBook {
+        button {
+          padding: 8px 16px;
+          font-size: 13px;
+        }
+      }
+    }
+  }
+
+  .recentlyAddedBooks {
+    .recentlyAddedBooksContainer {
+      flex-direction: column;
+      width: 95%;
+      gap: 15px;
+
+      .content {
+        width: 100%;
+
+        .booksCards {
+          grid-template-columns: 1fr; /* hər kitab bir sətirdə */
+          gap: 16px;
+
+          .bookCard {
+            .bookCardImg {
+              height: 220px;
+            }
+            .bookCardText {
+              h3 {
+                font-size: 16px;
+              }
+              span {
+                font-size: 12px;
+              }
+            }
+          }
+        }
+      }
+
+      .sidebar {
+        width: 100%;
+        .sidebarContainer {
+          h2 {
+            font-size: 20px;
+          }
+
+          .total {
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+
+            .totalCard {
+              h3 {
+                font-size: 24px;
+              }
+              span {
+                font-size: 12px;
+              }
+            }
+          }
+
+          .topGenres {
+            h2 {
+              font-size: 18px;
+            }
+
+            .genreItem {
+              .genreHeader {
+                font-size: 13px;
+              }
+              .genreBar {
+                height: 6px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Extra small (up to 480px) */
+@media screen and (max-width: 480px) {
+  .welcome {
+    .welcomeContainer {
+      .welcomeUser {
+        h1 {
+          font-size: 24px;
+        }
+        p {
+          font-size: 13px;
+        }
+      }
+
+      .addBook {
+        button {
+          padding: 6px 12px;
+          font-size: 12px;
+        }
+      }
+    }
+  }
+
+  .recentlyAddedBooks {
+    .recentlyAddedBooksContainer {
+      .content {
+        .booksCards {
+          .bookCard {
+            .bookCardImg {
+              height: 200px;
+            }
+            .bookCardText {
+              h3 {
+                font-size: 14px;
+              }
+              span {
+                font-size: 12px;
+              }
+            }
+          }
+        }
+      }
+
+      .sidebar {
+        .sidebarContainer {
+          h2 {
+            font-size: 18px;
+          }
+          .total {
+            .totalCard {
+              h3 {
+                font-size: 20px;
+              }
+              span {
+                font-size: 11px;
+              }
+            }
+          }
+          .topGenres {
+            h2 {
+              font-size: 16px;
+            }
+            .genreItem {
+              .genreHeader {
+                font-size: 12px;
+              }
+              .genreBar {
+                height: 5px;
+              }
+            }
           }
         }
       }

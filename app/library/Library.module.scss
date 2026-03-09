@@ -174,3 +174,152 @@ body{
     }
   }
 }
+
+/* ===== RESPONSIVE LIBRARY ===== */
+
+/* Tablet (768px - 1024px) */
+@media screen and (max-width: 1024px) {
+  .libraryContent {
+    .libraryContentContainer {
+      width: 95%;
+      h1 {
+        font-size: 32px;
+      }
+
+      .libraryFilters {
+        flex-direction: column;
+        gap: 15px;
+
+        .librarySearchBox {
+          width: 100%;
+          input {
+            font-size: 15px;
+          }
+        }
+
+        .librarySortBox {
+          width: 100%;
+          select {
+            font-size: 15px;
+          }
+        }
+      }
+
+      .libraryBooksCards {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+
+        .libraryBookCard {
+          .bookImg {
+            height: 280px;
+          }
+
+          .bookText {
+            h3 {
+              font-size: 16px;
+            }
+            h4 {
+              font-size: 13px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Mobile (up to 767px) */
+@media screen and (max-width: 767px) {
+  .libraryContent {
+    .libraryContentContainer {
+      width: 95%;
+      h1 {
+        font-size: 28px;
+        text-align: center;
+      }
+
+      .libraryFilters {
+        flex-direction: column;
+        gap: 15px;
+
+        .librarySearchBox {
+          width: 100%;
+          margin-bottom: 15px;
+        }
+
+        .librarySortBox {
+          width: 100%;
+        }
+      }
+
+      .libraryBooksCards {
+        grid-template-columns: 1fr, 2fr;
+        gap: 15px;
+
+        .libraryBookCard {
+          .bookImg {
+            height: 350px;
+          }
+
+          .bookText {
+            h3 {
+              font-size: 16px;
+            }
+            h4 {
+              font-size: 12px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Extra small (up to 480px) */
+@media screen and (max-width: 480px) {
+  .libraryContent {
+    .libraryContentContainer {
+      width: 95%;
+      h1 {
+        font-size: 24px;
+      }
+
+      .libraryFilters {
+        flex-direction: column;
+        gap: 10px;
+
+        .librarySearchBox {
+          input {
+            font-size: 14px;
+          }
+        }
+
+        .librarySortBox {
+          select {
+            font-size: 14px;
+          }
+        }
+      }
+
+      .libraryBooksCards {
+        grid-template-columns: 1fr;
+        gap: 12px;
+
+        .libraryBookCard {
+          .bookImg {
+            height: 350px;
+          }
+
+          .bookText {
+            h3 {
+              font-size: 14px;
+            }
+            h4 {
+              font-size: 12px;
+            }
+          }
+        }
+      }
+    }
+  }
+}

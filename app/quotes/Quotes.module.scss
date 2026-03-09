@@ -1,79 +1,79 @@
-.quotes{
-    background-color: #f7f0e8;
-    font-family: "Poppins";
-    width: 100%;
+.quotes {
+  // background-color: #f7f0e8;
+  font-family: "Poppins";
+  width: 100%;
+  padding: 40px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  .quotesContainer {
+    width: 80%;
     padding: 40px 0;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
-    .quotesContainer{
-        width: 80%;
-        padding: 40px 0;
+    justify-content: center;
+    .quotesContainerText {
+      padding-bottom: 40px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      .quotesContent {
+        width: 70%;
         display: flex;
         flex-direction: column;
-        align-items: center;
+        align-items: flex-start;
         justify-content: center;
-        .quotesContainerText{
-            padding-bottom: 40px;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            .quotesContent{
-                width: 70%;
-                display: flex;
-                flex-direction: column;
-                align-items: flex-start;
-                justify-content: center;
-                h1 {
-                    font-size: 40px;
-                    font-weight: 700;
-                    color: #5c3d2e;
-                }
-                p {
-                    font-size: 18px;
-                    font-weight: 400;
-                    color: #7a635b;
-                    font-family: "Nunito";
-                }
-            }
-            .addQuotes{
-                width: 20%;
-                display: flex;
-                justify-content: flex-end;
-                align-items: center;
-                button {
-                    border: none;
-                    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-                    background-color: #5c3d2e;
-                    color: white;
-                    padding: 12px 24px;
-                    font-size: 16px;
-                    font-weight: 600;
-                    border-radius: 12px;
-                    transition: 0.5s ease;
-                    &:hover {
-                    cursor: pointer;
-                    background-color: #7a635b;
-                    }
-                }
-            }
+        h1 {
+          font-size: 40px;
+          font-weight: 700;
+          color: #5c3d2e;
         }
-        .quotesBox{
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            .quotesCards{
-                width: 100%;
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: flex-start;
-                align-items: center;
-                gap: 24px;
-            }
+        p {
+          font-size: 18px;
+          font-weight: 400;
+          color: #7a635b;
+          font-family: "Nunito";
         }
+      }
+      .addQuotes {
+        width: 20%;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        button {
+          border: none;
+          box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+          background-color: #5c3d2e;
+          color: white;
+          padding: 12px 24px;
+          font-size: 16px;
+          font-weight: 600;
+          border-radius: 12px;
+          transition: 0.5s ease;
+          &:hover {
+            cursor: pointer;
+            background-color: #7a635b;
+          }
+        }
+      }
     }
+    .quotesBox {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      .quotesCards {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 24px;
+      }
+    }
+  }
 }
 
 .pagination {
@@ -109,68 +109,254 @@
 }
 
 .libraryFilters {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      .librarySearchBox {
-        background-color: #ffffff57;
-        margin-bottom: 40px;
-        width: 70%;
-        display: flex;
-        justify-content: flex-start;
-        align-items: center;
-        border-radius: 30px;
-        border: 1px solid #705f567c;
-        padding: 12px 20px;
-        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.05);
-        gap: 15px;
-        span {
-          font-size: 20px;
-          color: #705f56;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  .librarySearchBox {
+    background-color: #ffffff57;
+    margin-bottom: 40px;
+    width: 70%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    border-radius: 30px;
+    border: 1px solid #705f567c;
+    padding: 12px 20px;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.05);
+    gap: 15px;
+    span {
+      font-size: 20px;
+      color: #705f56;
+    }
+    input {
+      color: #705f56;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: "Nunito";
+      flex-grow: 1;
+      &::placeholder {
+        color: #bba395;
+        font-weight: 600;
+      }
+    }
+  }
+  .librarySortBox {
+    background-color: #ffffff57;
+    margin-bottom: 40px;
+    width: 25%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 30px;
+    border: 1px solid #705f567c;
+    padding: 12px 20px;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.05);
+    // gap: 10px;
+    select {
+      border: none;
+      outline: none;
+      appearance: none;
+      background-color: transparent;
+      font-family: "Nunito";
+      color: #705f56;
+      font-size: 16px;
+      font-weight: 600;
+      option {
+        padding: 6px 10px;
+      }
+    }
+    span {
+      font-size: 16px;
+      color: #705f56;
+    }
+  }
+}
+
+
+/* ===== RESPONSIVE ===== */
+
+/* Tablet (768px - 1024px) */
+@media screen and (max-width: 1024px) {
+  .quotes {
+    .quotesContainer {
+      width: 90%;
+      padding: 30px 0;
+
+      .quotesContainerText {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+
+        .quotesContent {
+          width: 100%;
+          h1 {
+            font-size: 32px;
+          }
+          p {
+            font-size: 16px;
+          }
         }
-        input {
-          color: #705f56;
-          border: none;
-          outline: none;
-          font-size: 16px;
-          font-weight: 600;
-          font-family: "Nunito";
-          flex-grow: 1;
-          &::placeholder {
-            color: #bba395;
-            font-weight: 600;
+
+        .addQuotes {
+          width: 100%;
+          justify-content: flex-start;
+          button {
+            padding: 10px 20px;
+            font-size: 14px;
           }
         }
       }
-      .librarySortBox {
-        background-color: #ffffff57;
-        margin-bottom: 40px;
-        width: 25%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        border-radius: 30px;
-        border: 1px solid #705f567c;
-        padding: 12px 20px;
-        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.05);
-        // gap: 10px;
-        select {
-          border: none;
-          outline: none;
-          appearance: none;
-          background-color: transparent;
-          font-family: "Nunito";
-          color: #705f56;
-          font-size: 16px;
-          font-weight: 600;
-          option {
-            padding: 6px 10px;
-          }
+
+      .libraryFilters {
+        flex-direction: column;
+        gap: 20px;
+
+        .librarySearchBox,
+        .librarySortBox {
+          width: 100%;
         }
-        span {
-          font-size: 16px;
-          color: #705f56;
+      }
+
+      .quotesBox {
+        .quotesCards {
+          gap: 16px;
         }
       }
     }
+  }
+
+  .pagination {
+    gap: 6px;
+
+    button {
+      padding: 5px 10px;
+      font-size: 14px;
+    }
+  }
+}
+
+/* Mobile (up to 767px) */
+@media screen and (max-width: 767px) {
+  .quotes {
+    padding: 20px 0;
+
+    .quotesContainer {
+      width: 95%;
+      padding: 20px 0;
+
+      .quotesContainerText {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+
+        .quotesContent {
+          width: 100%;
+          h1 {
+            font-size: 28px;
+          }
+          p {
+            font-size: 14px;
+          }
+        }
+
+        .addQuotes {
+          width: 100%;
+          button {
+            padding: 8px 16px;
+            font-size: 13px;
+          }
+        }
+      }
+
+      .libraryFilters {
+        flex-direction: column;
+        gap: 15px;
+
+        .librarySearchBox,
+        .librarySortBox {
+          width: 100%;
+          padding: 10px 15px;
+
+          input,
+          select {
+            font-size: 14px;
+          }
+        }
+      }
+
+      .quotesBox {
+        .quotesCards {
+          flex-direction: column;
+          gap: 12px;
+        }
+      }
+    }
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+    gap: 4px;
+
+    button {
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+  }
+}
+
+/* Extra small (up to 480px) */
+@media screen and (max-width: 480px) {
+  .quotes {
+    padding: 15px 0;
+
+    .quotesContainer {
+      .quotesContainerText {
+        .quotesContent {
+          h1 {
+            font-size: 24px;
+          }
+          p {
+            font-size: 13px;
+          }
+        }
+
+        .addQuotes {
+          button {
+            padding: 6px 12px;
+            font-size: 12px;
+          }
+        }
+      }
+
+      .libraryFilters {
+        gap: 10px;
+
+        .librarySearchBox,
+        .librarySortBox {
+          padding: 8px 12px;
+
+          input,
+          select {
+            font-size: 13px;
+          }
+        }
+      }
+
+      .quotesBox {
+        .quotesCards {
+          gap: 10px;
+        }
+      }
+    }
+  }
+
+  .pagination {
+    button {
+      padding: 3px 6px;
+      font-size: 11px;
+    }
+  }
+}

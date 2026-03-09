@@ -53,3 +53,85 @@ $fontsColor:#F7F0E8;
         }
     }
 }
+
+/* ===== RESPONSIVE FOOTER ===== */
+
+/* Tablet (max-width: 900px) */
+@media (max-width: 900px) {
+  .readoraFooter {
+    .footerContainer {
+      width: 90%;
+      gap: 8px;
+
+      .footerNav {
+        ul {
+          flex-wrap: wrap;
+          gap: 15px;
+          li {
+            font-size: 14px;
+          }
+        }
+      }
+
+      .footerInfo {
+        p {
+          font-size: 11px;
+        }
+      }
+    }
+  }
+}
+
+/* Mobile (max-width: 576px) */
+@media (max-width: 576px) {
+  .readoraFooter {
+    padding: 12px 0;
+
+    .footerContainer {
+      width: 95%;
+      gap: 6px;
+
+      .footerNav {
+        ul {
+          flex-direction: column;
+          gap: 10px;
+
+          li {
+            font-size: 13px;
+          }
+        }
+      }
+
+      .footerInfo {
+        p {
+          font-size: 10px;
+        }
+      }
+    }
+  }
+}
+
+/* Extra small (max-width: 400px) */
+@media (max-width: 400px) {
+  .readoraFooter {
+    padding: 10px 0;
+
+    .footerContainer {
+      .footerNav {
+        ul {
+          gap: 8px;
+
+          li {
+            font-size: 12px;
+          }
+        }
+      }
+
+      .footerInfo {
+        p {
+          font-size: 9px;
+        }
+      }
+    }
+  }
+}

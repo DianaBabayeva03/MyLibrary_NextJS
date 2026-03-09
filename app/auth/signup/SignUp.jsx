@@ -66,6 +66,7 @@ export default function SignUp() {
                 resetForm();
               } catch (error) {
                 console.log("Signup error:", error.response?.data || error.message);
+                //ALERT YERINE TOAST ELAVE ET!
                 alert(error.response?.data?.message || "Qeydiyyat zamanı xəta baş verdi");
               } finally {
                 setSubmitting(false);

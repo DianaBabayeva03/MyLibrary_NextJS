@@ -273,3 +273,124 @@ $font-family-poppins: "Poppins";
     }
   }
 }
+
+/* ===== RESPONSIVE BOOK DETAILS ===== */
+
+/* Tablet (max-width: 900px) */
+@media (max-width: 900px) {
+  .booksDetailBox {
+    .bookDetail {
+      .bookDetailContainer {
+        width: 90%;
+        flex-direction: column;
+        gap: 30px;
+
+        .bookDetailLeftSide {
+          width: 100%;
+          .bookDetailsCover {
+            height: 550px;
+          }
+        }
+
+        .bookDetailRightSide {
+          width: 100%;
+          .bookTitle {
+            h1 {
+              font-size: 30px;
+            }
+            h4 {
+              font-size: 16px;
+            }
+            .genres span {
+              font-size: 12px;
+              padding: 5px 12px;
+            }
+          }
+          .notes, .details {
+            h3 {
+              font-size: 18px;
+            }
+            p {
+              font-size: 14px;
+            }
+            .detail {
+              grid-template-columns: 1fr;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Mobile (max-width: 576px) */
+@media (max-width: 576px) {
+  .booksDetailBox {
+    .detailRoute {
+      width: 95%;
+      h5 {
+        font-size: 16px;
+      }
+    }
+    .bookDetail {
+      .bookDetailContainer {
+        width: 95%;
+        .bookDetailLeftSide {
+          .bookDetailsCover {
+            height: 350px;
+          }
+          .statusRead span {
+            font-size: 12px;
+            padding: 6px 0;
+          }
+          .readingProgress h6,
+          .bookRating h6 {
+            font-size: 14px;
+          }
+          .bookCRUD button {
+            font-size: 12px;
+            padding: 10px;
+          }
+        }
+        .bookDetailRightSide {
+          .bookTitle {
+            h1 {
+              font-size: 24px;
+            }
+            h4 {
+              font-size: 14px;
+            }
+            .genres span {
+              font-size: 11px;
+              padding: 4px 10px;
+            }
+          }
+          .notes, .details {
+            h3 {
+              font-size: 16px;
+            }
+            p, span {
+              font-size: 13px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Extra small (max-width: 400px) */
+@media (max-width: 400px) {
+  .booksDetailBox {
+    .bookDetail {
+      .bookDetailContainer {
+        gap: 20px;
+        .bookDetailLeftSide {
+          .bookDetailsCover {
+            height: 450px;
+          }
+        }
+      }
+    }
+  }
+}

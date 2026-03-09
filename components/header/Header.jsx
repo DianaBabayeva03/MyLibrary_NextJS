@@ -5,17 +5,20 @@ import { FaSearch } from "react-icons/fa";
 import { FaBahtSign, FaUser } from "react-icons/fa6";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useAuth } from "@/context/AuthContext";
 
 export default function Header() {
   const router = useRouter();
-  const [isLogged, setIsLogged] = useState(false);
+  // const [isLogged, setIsLogged] = useState(false);
 
-  useEffect(() => {
-    const user = localStorage.getItem("user");
-    setIsLogged(!!user);
-  }, []);
+  // useEffect(() => {
+  //   const user = localStorage.getItem("user");
+  //   setIsLogged(!!user);
+  // }, []);
 
-  if(!isLogged) return null
+  const {user} = useAuth();
+
+  if(!user) return null
   return (
     <>
       <header className={styles.header}>
@@ -42,7 +45,7 @@ export default function Header() {
               <span>
                 <FaUser />
               </span>
-              <h3 onClick={() => router.push("./myprofile")}>My Profile</h3>
+              <h3 onClick={() => router.push("/myprofile")}>My Profile</h3>
             </div>
           </div>
         </div>

@@ -6,12 +6,14 @@ import axios from "axios";
 import styles from "./SignIn.module.scss";
 import { FaRegUser } from "react-icons/fa6";
 import { FaLock } from "react-icons/fa";
+import { useAuth } from "@/context/AuthContext";
 
 export default function SignIn() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const {setUser} = useAuth();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -23,12 +25,12 @@ export default function SignIn() {
         { email, password},
         { withCredentials: true } // JWT cookie üçün
       );
-
-      // User məlumatını localStorage-ə yaz
+      
       localStorage.setItem("user", JSON.stringify(data));
+      setUser(data);
 
       alert(`Salam, ${data.name}!`);
-      router.push("/dashboard"); // uğurlu login yönləndirir dashboarda
+      router.push("/dashboard");
     } catch (error) {
       console.error(error.response?.data || error.message);
       alert(error.response?.data?.message || "Login zamanı xəta baş verdi");
