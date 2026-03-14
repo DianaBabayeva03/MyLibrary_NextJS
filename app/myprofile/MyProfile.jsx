@@ -52,7 +52,7 @@ export default function MyProfile() {
 
   const handleLogout = async () => {
     try {
-      await axios.post("http://localhost:5000/readora/users/logout", {},
+      await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/readora/users/logout`, {},
       {withCredentials: true});
       setUser(null);
       localStorage.removeItem("user");

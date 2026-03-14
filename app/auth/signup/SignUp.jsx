@@ -55,7 +55,7 @@ export default function SignUp() {
                 };
 
                 const { data } = await axios.post(
-                  "http://localhost:5000/readora/users/signup",
+                  `${process.env.NEXT_PUBLIC_API_URL}/readora/users/signup`,
                   payload,
                   { withCredentials: true }
                 );

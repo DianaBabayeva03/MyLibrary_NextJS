@@ -17,7 +17,7 @@ export default function Library() {
 
   // Backend URL env variable
   // const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
-  const API_URL = useMemo(() => process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000", []);
+  const API_URL = useMemo(() => process.env.NEXT_PUBLIC_API_URL, []);
 
 
   useEffect(() => {

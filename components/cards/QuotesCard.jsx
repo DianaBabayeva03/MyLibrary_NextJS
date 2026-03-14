@@ -25,7 +25,7 @@ export default function QuotesCard({
     <div className={styles.quotesCard}>
       <div className={styles.bookInformation}>
         <div className={styles.bookImg}>
-          <img src={`http://localhost:5000${bookCover}`} alt={bookTitle} />
+          <img src={`${process.env.NEXT_PUBLIC_API_URL}${bookCover}`} alt={bookTitle} />
         </div>
         <div className={styles.bookHeading}>
           <h5>{bookTitle}</h5>

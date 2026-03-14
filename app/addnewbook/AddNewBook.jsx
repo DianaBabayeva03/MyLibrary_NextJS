@@ -50,7 +50,7 @@ export default function AddNewBook() {
         payload.append("bookCover", selectedFile);
       }
 
-      await axios.post("http://localhost:5000/readora/books/newBook", payload, {
+      await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/readora/books/newBook`, payload, {
         headers: { "Content-Type": "multipart/form-data" },
         withCredentials: true,
       });

@@ -25,7 +25,7 @@ export default function Quotes() {
   useEffect(() => {
     const fetchQuotes = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/readora/quotes/getAllQuotes", {
+        const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/readora/quotes/getAllQuotes`, {
           withCredentials: true,
         });
         setQuotes(res.data);
@@ -43,7 +43,7 @@ export default function Quotes() {
 
   const handleDeleteQuote = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/readora/quotes/deleteQuote/${id}`, {
+      await axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/readora/quotes/deleteQuote/${id}`, {
         withCredentials: true,
       });
       setQuotes(prev => prev.filter(q => q._id !== id));

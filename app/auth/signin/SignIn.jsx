@@ -21,7 +21,7 @@ export default function SignIn() {
 
     try {
       const { data } = await axios.post(
-        "http://localhost:5000/readora/users/login",
+        `${process.env.NEXT_PUBLIC_API_URL}/readora/users/login`,
         { email, password},
         { withCredentials: true } // JWT cookie üçün
       );

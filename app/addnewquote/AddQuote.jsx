@@ -19,7 +19,7 @@ export default function AddQuote() {
     const fetchBooks = async () => {
       try {
         const res = await axios.get(
-          "http://localhost:5000/readora/books/getUserBooks",
+          `${process.env.NEXT_PUBLIC_API_URL}/readora/books/getUserBooks`,
           { withCredentials: true }
         );
         setBooks(res.data);
@@ -49,7 +49,7 @@ export default function AddQuote() {
 
     try {
       const res = await axios.post(
-        "http://localhost:5000/readora/quotes/newQuote",
+        `${process.env.NEXT_PUBLIC_API_URL}/readora/quotes/newQuote`,
         {
           bookId: selectedBook._id,
           bookQuote: quoteText,
@@ -110,7 +110,7 @@ export default function AddQuote() {
                   onClick={() => handleSelectBook(book)}
                 >
                   <div className={styles.cardImg}>
-                    <img src={`http://localhost:5000${book.bookCover}`} alt="book cover" />
+                    <img src={`${process.env.NEXT_PUBLIC_API_URL}${book.bookCover}`} alt="book cover" />
                   </div>
                   <h6>{book.bookTitle}</h6>
                 </div>

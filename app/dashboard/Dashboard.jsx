@@ -19,7 +19,7 @@ export default function Dashboard() {
     const fetchBooks = async () => {
       try {
         const { data } = await axios.get(
-          "http://localhost:5000/readora/books/getUserBooks",
+          `${process.env.NEXT_PUBLIC_API_URL}/readora/books/getUserBooks`,
           {
             withCredentials: true,
           },
@@ -81,7 +81,7 @@ export default function Dashboard() {
                         src={
                           book.bookCover.startsWith("http")
                             ? book.bookCover
-                            : `http://localhost:5000${book.bookCover}`
+                            : `${process.env.NEXT_PUBLIC_API_URL}${book.bookCover}`
                         }
                         alt={book.bookTitle}
                       />

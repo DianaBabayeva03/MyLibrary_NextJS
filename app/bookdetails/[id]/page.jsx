@@ -24,7 +24,7 @@ export default function BookPage() {
     const fetchBook = async () => {
       try {
         const res = await axios.get(
-          `http://localhost:5000/readora/books/getBookDetails/${id}`,
+          `${process.env.NEXT_PUBLIC_API_URL}/readora/books/getBookDetails/${id}`,
           { 
             withCredentials: true 
           }
@@ -51,7 +51,7 @@ export default function BookPage() {
       if (newStatus === "read") {
         setReadingPage(book.bookPageCount);
         await axios.put(
-          `http://localhost:5000/readora/books/updateProgress/${book._id}`,
+          `${process.env.NEXT_PUBLIC_API_URL}/readora/books/updateProgress/${book._id}`,
           { 
             readingPage: book.bookPageCount 
           },
@@ -61,7 +61,7 @@ export default function BookPage() {
         );
       }
       await axios.put(
-        `http://localhost:5000/readora/books/updateStatus/${book._id}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/readora/books/updateStatus/${book._id}`,
         { 
           bookStatus: newStatus 
         },
@@ -78,7 +78,7 @@ export default function BookPage() {
 
   const deleteBook  = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/readora/books/deleteBook/${id}`, {
+      await axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/readora/books/deleteBook/${id}`, {
         withCredentials: true
       });
       toast.success("Kitab silindi!");
@@ -95,7 +95,7 @@ export default function BookPage() {
     setReadingPage(newPage);
     try {
       await axios.put(
-        `http://localhost:5000/readora/books/updateProgress/${book._id}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/readora/books/updateProgress/${book._id}`,
         { 
           readingPage: newPage 
         },
@@ -134,7 +134,7 @@ export default function BookPage() {
               {book.bookCover && <img 
       src={book.bookCover.startsWith("http") 
             ? book.bookCover 
-            : `http://localhost:5000${book.bookCover}`} 
+            : `${process.env.NEXT_PUBLIC_API_URL}${book.bookCover}`} 
       alt={book.bookTitle} 
     />}
             </div>
