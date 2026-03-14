@@ -7,11 +7,13 @@ import StarRating from "@/components/ui/rating/StarRating";
 import { toast, ToastContainer } from "react-toastify";
 import { RiDeleteBin6Fill } from "react-icons/ri";
 import { PiNotePencilFill } from "react-icons/pi";
+import ReadingProgressModal from "@/components/modals/ReadingProgressModal";
 
 export default function BookPage() {
   const [book, setBook] = useState(null);
   const [status, setStatus] = useState("");
   const [readingPage, setReadingPage] = useState(0);
+  const [showProgressModal, setShowProgressModal] = useState(false); //modal uchun state
   const { id } = useParams();
   const router = useRouter();
 
@@ -169,9 +171,16 @@ export default function BookPage() {
               <StarRating rating={book?.bookRating || 0} />
             </div>
             <div className={styles.bookCRUD}>
-              <button className={styles.updateBtn}>
+              {/* <button className={styles.updateBtn}>
+                <span><PiNotePencilFill /></span> Update Progress
+              </button> */}
+              <button
+                className={styles.updateBtn}
+                onClick={() => setShowProgressModal(true)}
+              >
                 <span><PiNotePencilFill /></span> Update Progress
               </button>
+
               <button onClick={() => deleteBook(book._id)} className={styles.removeBtn}>
                 <span><RiDeleteBin6Fill /></span> Remove from Library
               </button>
@@ -213,6 +222,15 @@ export default function BookPage() {
           </div>
         </div>
       </div>
+      {showProgressModal && (
+        <ReadingProgressModal
+          book={book}
+          readingPage={readingPage}
+          setReadingPage={setReadingPage}
+          onClose={() => setShowProgressModal(false)}
+          onSave={handleProgressChange}
+        />
+      )}
     </div>
   );
 }
