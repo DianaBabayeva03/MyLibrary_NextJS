@@ -4,7 +4,7 @@ export function middleware(request) {
     const token = request.cookies.get("jwt")?.value;
     const protectedRoutes = [
         // "/dashboard",
-        "/library",
+        // "/library",
         "/quotes",
         "/myprofile",
         // "/bookdetails",
