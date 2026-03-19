@@ -30,6 +30,7 @@ export default function SignIn() {
       setUser(data);
 
       alert(`Salam, ${data.name}!`);
+      console.log(process.env.NEXT_PUBLIC_API_URL);
       router.push("/dashboard");
     } catch (error) {
       console.error(error.response?.data || error.message);
