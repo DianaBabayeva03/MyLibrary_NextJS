@@ -10,7 +10,7 @@ export default function ProtectedRoute({ children }) {
 
   useEffect(() => {
     if (!loading && !user) {
-      router.replace("/auth/signin");
+      router.replace("/auth");
     }
   }, [user, loading, router]);
 
