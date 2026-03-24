@@ -54,7 +54,7 @@ export default function AddNewBook() {
         headers: { "Content-Type": "multipart/form-data" },
         withCredentials: true,
       });
-
+      
       toast.success("Kitab uğurla əlavə edildi!");
       router.push("/library");
     } catch (err) {

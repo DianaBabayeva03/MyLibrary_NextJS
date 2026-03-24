@@ -8,6 +8,7 @@ import { toast, ToastContainer } from "react-toastify";
 import { RiDeleteBin6Fill } from "react-icons/ri";
 import { PiNotePencilFill } from "react-icons/pi";
 import ReadingProgressModal from "@/components/modals/ReadingProgressModal";
+import ProtectedRoute from "@/components/ProtectedRoute";
 
 export default function BookPage() {
   const [book, setBook] = useState(null);
@@ -112,6 +113,7 @@ export default function BookPage() {
   if (!book) return <div>Loading...</div>;
 
   return (
+    <ProtectedRoute>
     <div className={styles.booksDetailBox}>
       <div className={styles.detailRoute}>
         <h5>
@@ -232,5 +234,6 @@ export default function BookPage() {
         />
       )}
     </div>
+    </ProtectedRoute>
   );
 }

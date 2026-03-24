@@ -1,5 +1,10 @@
+import ProtectedRoute from "@/components/ProtectedRoute";
 import Dashboard from "./Dashboard";
 
 export default function Page() {
-    return <Dashboard />
+    return (
+        <ProtectedRoute>
+            <Dashboard />
+        </ProtectedRoute>
+    )
 }

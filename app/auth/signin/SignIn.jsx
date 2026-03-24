@@ -32,6 +32,7 @@ export default function SignIn() {
       alert(`Salam, ${data.name}!`);
       console.log(process.env.NEXT_PUBLIC_API_URL);
       router.push("/dashboard");
+      
     } catch (error) {
       console.error(error.response?.data || error.message);
       alert(error.response?.data?.message || "Login zamanı xəta baş verdi");
