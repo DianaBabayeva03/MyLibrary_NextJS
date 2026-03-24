@@ -1,144 +1,762 @@
-.header{
-    background-color: #5C3D2E;
-    width: 100%;
+.header {
+  background-color: #5c3d2e;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0;
+  color: white;
+  font-family: "Poppins";
+  position: relative;
+  z-index: 100;
+
+  .headerContainer {
+    width: 85%;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    padding: 10px 0;
-    color: white;
-    font-family: "Poppins";
-    .headerContainer{
-        width: 85%;
+
+    .headerLogo {
+      width: 13%;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 5px;
+
+      .luBook {
+        font-size: 26px;
+      }
+
+      h1 {
+        font-size: 24px;
+        font-weight: 600;
+      }
+    }
+
+    .navBar {
+      width: 35%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      ul {
+        width: 100%;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        .headerLogo{
-            width: 13%;
-            display: flex;
-            justify-content: flex-start;
-            align-items: center;
-            gap: 5px;
-            .luBook{
-                font-size: 26px;
-            }
-            h1{
-                font-size: 24px;
-                font-weight: 600;
-            }
+
+        li {
+          list-style: none;
+          font-size: 16px;
+          font-weight: 500;
+          color: #e0d7d0;
+          transition: 0.5s ease;
+          padding-bottom: 4px;
+
+          &:hover {
+            cursor: pointer;
+            color: white;
+            text-decoration: underline;
+          }
         }
-        .navBar{
-            width: 35%;
+      }
+    }
+
+    .profileBox {
+      width: 18%;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 15px;
+
+      // ─── Search ───────────────────────────────────────────
+      .searchInp {
+        width: 10%;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        position: relative;
+
+        .searchIcon {
+          font-size: 16px;
+          color: #e0d7d0;
+          cursor: pointer;
+          transition: color 0.3s ease;
+          flex-shrink: 0;
+          position: relative;
+          z-index: 2;
+
+          &:hover {
+            color: white;
+          }
+        }
+
+        // Animated input bar
+        .searchBar {
+          position: absolute;
+          right: 22px;
+          top: 50%;
+          transform: translateY(-50%);
+          display: flex;
+          align-items: center;
+          background-color: rgba(255, 255, 255, 0.1);
+          border: 1px solid rgba(255, 255, 255, 0.25);
+          border-radius: 8px;
+          overflow: hidden;
+          width: 0;
+          opacity: 0;
+          pointer-events: none;
+          transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+            opacity 0.3s ease;
+
+          &.searchBarOpen {
+            width: 220px;
+            opacity: 1;
+            pointer-events: all;
+          }
+
+          input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            font-size: 14px;
+            font-family: "Poppins";
+            padding: 6px 10px;
+
+            &::placeholder {
+              color: rgba(255, 255, 255, 0.45);
+            }
+          }
+
+          .clearBtn {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 16px;
+            cursor: pointer;
+            padding: 0 8px;
+            display: flex;
+            align-items: center;
+            transition: color 0.2s ease;
+            flex-shrink: 0;
+
+            &:hover {
+              color: white;
+            }
+          }
+        }
+
+        // Dropdown
+        .searchDropdown {
+          position: absolute;
+          top: calc(100% + 18px);
+          right: -10px;
+          width: 320px;
+          background-color: #2e1f17;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 12px;
+          box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+          z-index: 200;
+          overflow: hidden;
+          animation: dropdownFade 0.2s ease;
+
+          @keyframes dropdownFade {
+            from {
+              opacity: 0;
+              transform: translateY(-6px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+
+          .dropdownSection {
+            padding: 10px 0;
+
+            &:not(:last-child) {
+              border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .sectionTitle {
+              font-size: 11px;
+              font-weight: 600;
+              color: rgba(255, 255, 255, 0.38);
+              text-transform: uppercase;
+              letter-spacing: 0.8px;
+              padding: 4px 16px 8px;
+            }
+
+            .dropdownItem {
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              padding: 9px 16px;
+              cursor: pointer;
+              transition: background-color 0.2s ease;
+
+              &:hover {
+                background-color: rgba(255, 255, 255, 0.07);
+              }
+
+              .itemIcon {
+                font-size: 16px;
+                color: #a0887a;
+                flex-shrink: 0;
+              }
+
+              .itemInfo {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                overflow: hidden;
+
+                .itemName {
+                  font-size: 14px;
+                  color: #e0d7d0;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+
+                  mark {
+                    background: transparent;
+                    color: white;
+                    font-weight: 600;
+                  }
+                }
+
+                .itemSub {
+                  font-size: 11px;
+                  color: rgba(255, 255, 255, 0.35);
+                }
+              }
+            }
+          }
+
+          .dropdownLoading {
             display: flex;
             justify-content: center;
             align-items: center;
-            ul{
-                width: 100%;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                li{
-                    list-style: none;
-                    
-                        font-size: 16px;
-                        font-weight: 500;
-                        color: #E0D7D0;
-                        transition: 0.5s ease;
-                        padding-bottom: 4px;
-                        &:hover{
-                            cursor: pointer;
-                            color: white;
-                            text-decoration: underline;
-                        }
-                    
-                }
+            gap: 8px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 13px;
+
+            .spinner {
+              width: 16px;
+              height: 16px;
+              border: 2px solid rgba(255, 255, 255, 0.2);
+              border-top-color: #e0d7d0;
+              border-radius: 50%;
+              animation: spin 0.7s linear infinite;
             }
+
+            @keyframes spin {
+              to {
+                transform: rotate(360deg);
+              }
+            }
+          }
+
+          .dropdownEmpty {
+            padding: 20px 16px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 13px;
+          }
         }
-        .profileBox{
-            width: 18%;
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 15px;
-            .searchInp{
-                width: 10%;
-                display: flex;
-                justify-content: flex-end;
-                align-items: center;
-                // input{
-                //     width: 80%;
-                //     background-color: transparent;
-                //     color: white;
-                //     outline: none;
-                //     border: 1px solid white;
-                //     border-radius: 5px;
-                //     padding-left: 5px;
-                // }
-                .searchIcon{
-                    font-size: 16px;
-                    color: #E0D7D0;
-                }
-            }
-            .line{
-                width: 1px;
-                height: 25px;
-                background-color: black;
-            }
-            .myProfile{
-                width: 45%;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                transition: 0.5s ease;
-                span{
-                    font-size: 16px;
-                    color: #E0D7D0;
-                    
-                transition: 0.5s ease;
-                }
-                h3{
-                    font-size: 16px;
-                    font-weight: 400;
-                    color: #E0D7D0;
-                transition: 0.5s ease;
-                }
-                &:hover{
-                    cursor: pointer;
-                    span, h3{
-                        color: white;
-                    }
-                }
-            }
+      }
+      // ─────────────────────────────────────────────────────
+
+      .line {
+        width: 1px;
+        height: 25px;
+        background-color: black;
+      }
+
+      .myProfile {
+        width: 45%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: 0.5s ease;
+
+        span {
+          font-size: 16px;
+          color: #e0d7d0;
+          transition: 0.5s ease;
         }
+
+        h3 {
+          font-size: 16px;
+          font-weight: 400;
+          color: #e0d7d0;
+          transition: 0.5s ease;
+        }
+
+        &:hover {
+          cursor: pointer;
+
+          span,
+          h3 {
+            color: white;
+          }
+        }
+      }
     }
+  }
 }
 
-@media (max-width:576px) {
-    .header{
-    padding: 15px 0;
-    .headerContainer{
-        width: 95%;
-        .headerLogo{
-            width: 30%;
-            h1{
-                font-size: 22px;
-            }
-        }
-        .navBar{
-            display: none;
-        }
-        .profileBox{
-            width: 50%;
-            justify-content: flex-end;
-            .searchInp{
-                width: 30%;
-            }
-            .myProfile{
-                width: 65%;
-                display: flex;
-                justify-content: flex-start;
-                gap: 15px;
-            }
-        }
-    }
+// ─── Hamburger ────────────────────────────────────────────────
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: #e0d7d0;
+  }
 }
+
+// ─── Overlay ──────────────────────────────────────────────────
+.overlay {
+  display: none;
+}
+
+// ─── Mobile Slide Menu ────────────────────────────────────────
+.mobileMenu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 70%;
+  max-width: 300px;
+  height: 100vh;
+  background-color: #3e2723;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 25px;
+  transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.4);
+
+  &.open {
+    right: 0;
+  }
+
+  .mobileMenuHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+
+    .mobileMenuLogo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: white;
+      font-family: "Poppins";
+
+      svg {
+        font-size: 22px;
+      }
+
+      span {
+        font-size: 20px;
+        font-weight: 600;
+      }
+    }
+
+    .closeBtn {
+      background: none;
+      border: none;
+      color: #e0d7d0;
+      font-size: 26px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.3s ease;
+      padding: 0;
+
+      &:hover {
+        color: white;
+      }
+    }
+  }
+
+  .mobileNavList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    li {
+      font-size: 16px;
+      font-weight: 500;
+      color: #e0d7d0;
+      padding: 12px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: white;
+      }
+    }
+  }
+
+  .mobileDivider {
+    width: 100%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.15);
+    margin: 20px 0;
+  }
+
+  .mobileProfile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    color: #e0d7d0;
+
+    svg {
+      font-size: 18px;
+    }
+
+    span {
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+  }
+}
+
+// ─── Responsive: Tablet (769px – 1024px) ─────────────────────
+@media (min-width: 769px) and (max-width: 1024px) {
+  .header {
+    padding: 10px 0;
+
+    .headerContainer {
+      width: 92%;
+
+      .headerLogo {
+        width: 20%;
+
+        .luBook {
+          font-size: 22px;
+        }
+
+        h1 {
+          font-size: 20px;
+        }
+      }
+
+      .navBar {
+        width: 45%;
+
+        ul li {
+          font-size: 14px;
+        }
+      }
+
+      .profileBox {
+        width: 25%;
+        gap: 10px;
+
+        .searchInp {
+          width: 15%;
+
+          .searchBar.searchBarOpen {
+            width: 180px;
+          }
+
+          .searchDropdown {
+            width: 280px;
+            right: -5px;
+          }
+        }
+
+        .myProfile {
+          width: 70%;
+          gap: 8px;
+
+          span,
+          h3 {
+            font-size: 14px;
+          }
+        }
+      }
+    }
+  }
+
+  .hamburger {
+    display: none !important;
+  }
+
+  .mobileMenu {
+    display: none !important;
+  }
+
+  .overlay {
+    display: none !important;
+  }
+}
+
+// ─── Responsive: Kiçik desktop (1025px – 1280px) ─────────────
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .header {
+    .headerContainer {
+      width: 90%;
+
+      .headerLogo {
+        width: 15%;
+      }
+
+      .navBar {
+        width: 40%;
+      }
+
+      .profileBox {
+        width: 22%;
+      }
+    }
+  }
+}
+
+// ─── Responsive: Böyük desktop (1281px+) ─────────────────────
+@media (min-width: 1281px) {
+  .header {
+    .headerContainer {
+      width: 85%;
+
+      .headerLogo {
+        width: 13%;
+      }
+
+      .navBar {
+        width: 35%;
+      }
+
+      .profileBox {
+        width: 18%;
+      }
+    }
+  }
+}
+
+// ─── Responsive: Mobile (max 576px) ──────────────────────────
+@media (max-width: 576px) {
+  .header {
+    padding: 15px 0;
+
+    .headerContainer {
+      width: 95%;
+
+      .headerLogo {
+        width: 40%;
+
+        h1 {
+          font-size: 22px;
+        }
+      }
+
+      .navBar {
+        display: none;
+      }
+
+      .profileBox {
+        display: none;
+      }
+    }
+  }
+
+  .hamburger {
+    display: flex !important;
+  }
+
+  .overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0);
+    z-index: 998;
+    pointer-events: none;
+    transition: background-color 0.4s ease;
+
+    &.overlayVisible {
+      background-color: rgba(0, 0, 0, 0.55);
+      pointer-events: all;
+    }
+  }
+}
+
+// ─── Mobile Search ────────────────────────────────────────────
+.mobileSearch {
+  margin-bottom: 6px;
+
+  .mobileSearchBar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    padding: 9px 12px;
+
+    .mobileSearchIcon {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+    }
+
+    input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: white;
+      font-size: 14px;
+      font-family: "Poppins";
+
+      &::placeholder {
+        color: rgba(255, 255, 255, 0.35);
+      }
+    }
+
+    .mobileClearBtn {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 0;
+      flex-shrink: 0;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: white;
+      }
+    }
+  }
+
+  // Mobile dropdown (scroll edilə bilən)
+  .mobileDropdown {
+    margin-top: 8px;
+    background-color: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow-y: auto;
+    max-height: 260px;
+
+    .mobileDropdownSection {
+      padding: 8px 0;
+
+      &:not(:last-child) {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .mobileSectionTitle {
+        font-size: 10px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.35);
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        padding: 2px 14px 6px;
+      }
+
+      .mobileDropdownItem {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        border-radius: 6px;
+        margin: 0 4px;
+
+        &:hover {
+          background-color: rgba(255, 255, 255, 0.07);
+        }
+
+        .mobileItemIcon {
+          font-size: 14px;
+          color: #a0887a;
+          flex-shrink: 0;
+        }
+
+        .mobileItemInfo {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+          overflow: hidden;
+
+          .mobileItemName {
+            font-size: 13px;
+            color: #e0d7d0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+
+            mark {
+              background: transparent;
+              color: white;
+              font-weight: 600;
+            }
+          }
+
+          .mobileItemSub {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.32);
+          }
+        }
+      }
+    }
+
+    .mobileDropdownLoading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      color: rgba(255, 255, 255, 0.38);
+      font-size: 13px;
+
+      .spinner {
+        width: 14px;
+        height: 14px;
+        border: 2px solid rgba(255, 255, 255, 0.15);
+        border-top-color: #e0d7d0;
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+      }
+    }
+
+    .mobileDropdownEmpty {
+      padding: 16px 14px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.32);
+      font-size: 13px;
+    }
+  }
 }

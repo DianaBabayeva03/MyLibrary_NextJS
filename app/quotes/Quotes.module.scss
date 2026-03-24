@@ -289,7 +289,8 @@
 
       .quotesBox {
         .quotesCards {
-          flex-direction: column;
+          justify-content: space-between;
+          // flex-direction: column;
           gap: 12px;
         }
       }
@@ -346,8 +347,11 @@
       }
 
       .quotesBox {
+        width: 100%;
         .quotesCards {
+          width: 100%;
           gap: 10px;
+          flex-wrap: wrap
         }
       }
     }

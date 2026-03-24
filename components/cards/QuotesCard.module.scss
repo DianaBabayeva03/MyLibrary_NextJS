@@ -112,3 +112,44 @@
     }
   }
 }
+@media screen and (max-width: 768px) {
+  .quotesCard {
+    width: 45%;
+   .bookInformation {
+      gap: 10px;
+      .bookImg {
+        width: 50px;
+        height: 75px;
+      }
+      .bookHeading {
+        h5 {
+          font-size: 16px;
+        }
+        span {
+          font-size: 14px;
+        }
+      }
+    }
+  }
+}
+@media screen and (max-width: 480px) {
+  .quotesCard {
+    width: 100%;
+    .bookInformation {
+      gap: 10px;
+      .bookImg {
+        width: 50px;
+        height: 75px;
+      }
+      .bookHeading {
+        h5 {
+          font-size: 16px;
+        }
+        span {
+          font-size: 14px;
+        }
+      }
+    }
+  }
+}
+

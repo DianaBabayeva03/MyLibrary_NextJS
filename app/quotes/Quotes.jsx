@@ -62,8 +62,8 @@ export default function Quotes() {
     .filter((q) => {
       const query = search.toLowerCase();
       return (
-        q.book.bookTitle.toLowerCase().includes(query) ||
-        (q.book.bookAuthor && q.book.bookAuthor.toLowerCase().includes(query)) ||
+        q.book?.bookTitle.toLowerCase().includes(query) ||
+        (q.book?.bookAuthor && q.book.bookAuthor.toLowerCase().includes(query)) ||
         q.bookQuote.toLowerCase().includes(query)
       );
     })
@@ -121,9 +121,9 @@ export default function Quotes() {
                     key={q._id}
                     quoteId={q._id}
                     quoteText={q.bookQuote}
-                    bookTitle={q.book.bookTitle}
-                    bookCover={q.book.bookCover}
-                    bookAuthor={q.book.bookAuthor}
+                    bookTitle={q.book?.bookTitle}
+                    bookCover={q.book?.bookCover}
+                    bookAuthor={q.book?.bookAuthor}
                     pageNumber={q.bookPageNumber}
                     userName={q.createdBy.name}
                     avatar={q.createdBy.avatar}

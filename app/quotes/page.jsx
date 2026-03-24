@@ -1,7 +1,7 @@
 "use client";
 
-import ProtectedRoute from "@/components/ProtectedRoute";
 import Quotes from "./Quotes";
+import ProtectedRoute from "@/components/ProtectedRoute";
 
 export default function Page() {
     return(

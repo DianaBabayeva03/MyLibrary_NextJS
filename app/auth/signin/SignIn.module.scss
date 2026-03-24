@@ -51,7 +51,7 @@
         justify-content: flex-end;
         label {
           width: 100%;
-          font-family: Nunito;
+          font-family: "Nunito";
           font-size: 16px;
           font-weight: 500;
           color: #e0d7d0;
@@ -76,16 +76,17 @@
           }
           input::placeholder {
             color: #e0d7d0;
+            font-family: "Poppins";
           }
           input {
-            font-family: Poppins;
+            font-family: "Poppins";
             font-size: 16px;
             width: 90%;
             border: 1px solid transparent;
             color: #ffffff;
             &:hover,
             &:focus {
-              font-family: Nunito;
+              font-family: "Poppins";
               outline: none;
               border-color: transparent;
               box-shadow: none;
@@ -136,6 +137,142 @@
           color: #a0522d;
           &:hover {
             cursor: pointer;
+          }
+        }
+      }
+    }
+  }
+}
+
+// ================== LARGE SCREENS (1200px ↓) ==================
+@media screen and (max-width: 1200px) {
+  .signIn {
+    .signInContainer {
+      .signInContent {
+        width: 50%;
+      }
+    }
+  }
+}
+
+// ================== TABLET (992px ↓) ==================
+@media screen and (max-width: 992px) {
+  .signIn {
+    .signInContainer {
+      .signInContent {
+        width: 65%;
+        padding: 30px;
+
+        h1 {
+          font-size: 28px;
+        }
+
+        p {
+          font-size: 16px;
+        }
+      }
+    }
+  }
+}
+
+// ================== SMALL TABLET (768px ↓) ==================
+@media screen and (max-width: 768px) {
+  .signIn {
+    .signInContainer {
+      .signInContent {
+        width: 80%;
+        padding: 25px;
+
+        h1 {
+          font-size: 24px;
+        }
+
+        p {
+          font-size: 15px;
+        }
+
+        form {
+          .inputGroup {
+            padding: 10px 12px;
+          }
+
+          .signInBtn {
+            font-size: 18px;
+            padding: 16px 0;
+          }
+        }
+      }
+    }
+  }
+}
+
+// ================== MOBILE (576px ↓) ==================
+@media screen and (max-width: 576px) {
+  .signIn {
+    padding: 10px;
+
+    .signInContainer {
+      .signInContent {
+        width: 100%;
+        padding: 20px;
+        border-radius: 8px;
+
+        h1 {
+          font-size: 22px;
+        }
+
+        p {
+          font-size: 14px;
+        }
+
+        form {
+          width: 100%;
+
+          label {
+            font-size: 14px;
+          }
+
+          .inputGroup {
+            width: 100%;
+            padding: 10px;
+          }
+
+          .signInBtn {
+            font-size: 16px;
+            padding: 14px 0;
+          }
+        }
+
+        .signUp {
+          font-size: 14px;
+          flex-direction: column;
+          gap: 2px;
+          text-align: center;
+        }
+      }
+    }
+  }
+}
+
+// ================== EXTRA SMALL (400px ↓) ==================
+@media screen and (max-width: 400px) {
+  .signIn {
+    .signInContainer {
+      .signInContent {
+        padding: 15px;
+
+        h1 {
+          font-size: 20px;
+        }
+
+        p {
+          font-size: 13px;
+        }
+
+        form {
+          .signInBtn {
+            font-size: 14px;
+            padding: 12px 0;
           }
         }
       }

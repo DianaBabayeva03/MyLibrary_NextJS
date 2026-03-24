@@ -105,3 +105,148 @@
 .bottomText a:hover {
   text-decoration: underline;
 }
+
+// ================== LARGE SCREENS (1200px ↓) ==================
+@media screen and (max-width: 1200px) {
+  .signUpContainer {
+    max-width: 450px;
+    padding: 35px 0;
+  }
+
+  .signUpForm h1 {
+    font-size: 30px;
+  }
+
+  .signUpForm .description {
+    font-size: 15px;
+  }
+
+  .submitButton {
+    font-size: 17px;
+    padding: 13px 36px;
+  }
+}
+
+// ================== TABLET (992px ↓) ==================
+@media screen and (max-width: 992px) {
+  .signUpContainer {
+    max-width: 400px;
+    padding: 30px 0;
+  }
+
+  .signUpForm h1 {
+    font-size: 28px;
+  }
+
+  .signUpForm .description {
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+
+  .field {
+    font-size: 15px;
+    padding: 10px 14px;
+  }
+
+  .submitButton {
+    font-size: 16px;
+    padding: 12px 32px;
+  }
+
+  .bottomText {
+    font-size: 14px;
+  }
+}
+
+// ================== SMALL TABLET (768px ↓) ==================
+@media screen and (max-width: 768px) {
+  .signUpContainer {
+    width: 90%;
+    padding: 25px 0;
+  }
+
+  .signUpForm h1 {
+    font-size: 26px;
+  }
+
+  .signUpForm .description {
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+
+  .field {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+
+  .submitButton {
+    font-size: 15px;
+    padding: 12px 28px;
+  }
+
+  .bottomText {
+    font-size: 13px;
+  }
+}
+
+// ================== MOBILE (576px ↓) ==================
+@media screen and (max-width: 576px) {
+  .signUp {
+    padding: 10px;
+  }
+
+  .signUpContainer {
+    width: 100%;
+    padding: 20px 0;
+    border-radius: 12px;
+  }
+
+  .signUpForm h1 {
+    font-size: 24px;
+  }
+
+  .signUpForm .description {
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+
+  .field {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+
+  .submitButton {
+    font-size: 14px;
+    padding: 10px 24px;
+  }
+
+  .bottomText {
+    font-size: 12px;
+  }
+}
+
+// ================== EXTRA SMALL (400px ↓) ==================
+@media screen and (max-width: 400px) {
+  .signUpForm h1 {
+    font-size: 22px;
+  }
+
+  .signUpForm .description {
+    font-size: 11px;
+    margin-bottom: 16px;
+  }
+
+  .field {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+
+  .submitButton {
+    font-size: 13px;
+    padding: 10px 20px;
+  }
+
+  .bottomText {
+    font-size: 11px;
+  }
+}
