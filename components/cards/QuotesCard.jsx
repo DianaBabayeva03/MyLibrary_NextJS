@@ -1,8 +1,9 @@
 "use client";
 
-import styles from './QuotesCard.module.scss';
-import { FaHeart, FaShareAlt } from 'react-icons/fa';
-import { FaDeleteLeft } from 'react-icons/fa6';
+import styles from "./QuotesCard.module.scss";
+import { FaHeart, FaShareAlt } from "react-icons/fa";
+import { FaDeleteLeft } from "react-icons/fa6";
+import { IoShareSocialOutline } from "react-icons/io5";
 
 export default function QuotesCard({
   quoteId,
@@ -14,18 +15,28 @@ export default function QuotesCard({
   userName,
   avatar,
   onDelete,
+  showAvatar = true,
+  hideWish = false,
+  onShare,
 }) {
-
   const handleDelete = () => {
-    if (confirm("Bu quote-u silmək istədiyinizə əminsiniz?")) {
-      onDelete(quoteId);
-    }
+    onDelete(quoteId);
   };
+
+  const imgSrc = (src) => {
+    if (!src) return null;
+    if (src.startsWith("http") || src.startsWith("blob:")) return src;
+    return `${process.env.NEXT_PUBLIC_API_URL}${src}`;
+  };
+
   return (
     <div className={styles.quotesCard}>
       <div className={styles.bookInformation}>
         <div className={styles.bookImg}>
-          <img src={`${process.env.NEXT_PUBLIC_API_URL}${bookCover}`} alt={bookTitle} />
+          <img
+            src={`${process.env.NEXT_PUBLIC_API_URL}${bookCover}`}
+            alt={bookTitle}
+          />
         </div>
         <div className={styles.bookHeading}>
           <h5>{bookTitle}</h5>
@@ -33,33 +44,46 @@ export default function QuotesCard({
         </div>
       </div>
 
-      {/* Sitat */}
       <div className={styles.bookQuote}>
         <p>{quoteText}</p>
-        {pageNumber && <span className={styles.pageNumber}>Page: {pageNumber}</span>}
+        {pageNumber && (
+          <span className={styles.pageNumber}>Page: {pageNumber}</span>
+        )}
       </div>
 
       <div className={styles.line}></div>
 
-      {/* İstifadəçi məlumatı və actions */}
       <div className={styles.userInfo}>
         <div className={styles.userHeading}>
-          <img
-            src={`${avatar}`}
-            alt={userName}
-          />
+          {showAvatar && avatar && (
+            <img
+              src={imgSrc(avatar)}
+              alt={userName}
+              className={styles.avatar}
+            />
+          )}
           <h6>@{userName}</h6>
         </div>
         <div className={styles.bookActions}>
-          <button onClick={handleDelete}>
+          <button onClick={handleDelete} title="Sil">
             <FaDeleteLeft />
           </button>
-          <button>
-            <FaHeart />
-          </button>
-          <button>
-            <FaShareAlt />
-          </button>
+
+          {/* {!hideWish && (
+            <button title="Bəyən">
+              <FaHeart />
+            </button>
+          )} */}
+
+          {onShare ? (
+            <button onClick={onShare} title="Paylaş">
+              <IoShareSocialOutline />
+            </button>
+          ) : (
+            <button title="Paylaş">
+              <FaShareAlt />
+            </button>
+          )}
         </div>
       </div>
     </div>

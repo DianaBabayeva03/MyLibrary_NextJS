@@ -24,15 +24,15 @@
       width: 40px;
       height: 60px;
       border-radius: 4px;
-      // object-fit: cover;
       box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
-      // margin-bottom: 16px;
       border: 1px solid #5c3d2e9a;
       overflow: hidden;
       border-radius: 8px;
+      flex-shrink: 0;
       img {
         width: 100%;
         height: 100%;
+        object-fit: cover;
       }
     }
     .bookHeading {
@@ -56,10 +56,28 @@
   }
   .bookQuote {
     width: 100%;
-    min-height: 100px;
-    max-height: 100px;
-    overflow: hidden;
-    // overflow-y: scroll;
+    height: 100px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 4px;
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: #b3661963;
+      border-radius: 4px;
+      &:hover {
+        background: #b36619;
+      }
+    }
+
+    // Firefox üçün
+    scrollbar-width: thin;
+    scrollbar-color: #b3661963 transparent;
+
     p {
       color: #5c3d2e;
       font-family: "Nunito";
@@ -68,14 +86,26 @@
       line-height: 1.6;
       font-style: italic;
       text-align: left;
+      word-break: break-word;
+      overflow-wrap: break-word;
     }
   }
+
+  .pageNumber {
+    display: block;
+    font-size: 12px;
+    color: #99a7bb;
+    margin-top: 6px;
+    font-family: "Poppins", sans-serif;
+  }
+
   .line {
     width: 100%;
     height: 1px;
     background-color: #b3661963;
     margin: 5px 0;
   }
+
   .userInfo {
     width: 100%;
     display: flex;
@@ -88,10 +118,13 @@
       align-items: center;
       gap: 5px;
       min-width: 20%;
-      img {
+      img,
+      .avatar {
         width: 30px;
         height: 30px;
         border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
       }
       h6 {
         color: #99a7bb;
@@ -108,30 +141,40 @@
       button {
         font-size: 25px;
         color: #b36619;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        line-height: 1;
+        transition: opacity 0.2s;
+        &:hover {
+          opacity: 0.7;
+        }
       }
     }
   }
 }
+
 @media screen and (max-width: 768px) {
   .quotesCard {
     width: 45%;
-   .bookInformation {
+    .bookInformation {
       gap: 10px;
       .bookImg {
         width: 50px;
         height: 75px;
       }
       .bookHeading {
-        h5 {
-          font-size: 16px;
-        }
-        span {
-          font-size: 14px;
-        }
+        h5 { font-size: 16px; }
+        span { font-size: 14px; }
       }
+    }
+    .bookQuote {
+      max-height: 110px;
     }
   }
 }
+
 @media screen and (max-width: 480px) {
   .quotesCard {
     width: 100%;
@@ -142,14 +185,12 @@
         height: 75px;
       }
       .bookHeading {
-        h5 {
-          font-size: 16px;
-        }
-        span {
-          font-size: 14px;
-        }
+        h5 { font-size: 16px; }
+        span { font-size: 14px; }
       }
+    }
+    .bookQuote {
+      max-height: 100px;
     }
   }
 }
-

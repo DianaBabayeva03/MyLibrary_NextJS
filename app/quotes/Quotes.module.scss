@@ -1,5 +1,4 @@
 .quotes {
-  // background-color: #f7f0e8;
   font-family: "Poppins";
   width: 100%;
   padding: 40px 0;
@@ -154,7 +153,6 @@
     border: 1px solid #705f567c;
     padding: 12px 20px;
     box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.05);
-    // gap: 10px;
     select {
       border: none;
       outline: none;
@@ -176,9 +174,8 @@
 }
 
 
-/* ===== RESPONSIVE ===== */
+/* RESPONSIVE */
 
-/* Tablet (768px - 1024px) */
 @media screen and (max-width: 1024px) {
   .quotes {
     .quotesContainer {
@@ -192,12 +189,8 @@
 
         .quotesContent {
           width: 100%;
-          h1 {
-            font-size: 32px;
-          }
-          p {
-            font-size: 16px;
-          }
+          h1 { font-size: 32px; }
+          p  { font-size: 16px; }
         }
 
         .addQuotes {
@@ -213,32 +206,20 @@
       .libraryFilters {
         flex-direction: column;
         gap: 20px;
-
         .librarySearchBox,
-        .librarySortBox {
-          width: 100%;
-        }
+        .librarySortBox { width: 100%; }
       }
 
-      .quotesBox {
-        .quotesCards {
-          gap: 16px;
-        }
-      }
+      .quotesBox .quotesCards { gap: 16px; }
     }
   }
 
   .pagination {
     gap: 6px;
-
-    button {
-      padding: 5px 10px;
-      font-size: 14px;
-    }
+    button { padding: 5px 10px; font-size: 14px; }
   }
 }
 
-/* Mobile (up to 767px) */
 @media screen and (max-width: 767px) {
   .quotes {
     padding: 20px 0;
@@ -254,45 +235,30 @@
 
         .quotesContent {
           width: 100%;
-          h1 {
-            font-size: 28px;
-          }
-          p {
-            font-size: 14px;
-          }
+          h1 { font-size: 28px; }
+          p  { font-size: 14px; }
         }
 
         .addQuotes {
           width: 100%;
-          button {
-            padding: 8px 16px;
-            font-size: 13px;
-          }
+          button { padding: 8px 16px; font-size: 13px; }
         }
       }
 
       .libraryFilters {
         flex-direction: column;
         gap: 15px;
-
         .librarySearchBox,
         .librarySortBox {
           width: 100%;
           padding: 10px 15px;
-
-          input,
-          select {
-            font-size: 14px;
-          }
+          input, select { font-size: 14px; }
         }
       }
 
-      .quotesBox {
-        .quotesCards {
-          justify-content: space-between;
-          // flex-direction: column;
-          gap: 12px;
-        }
+      .quotesBox .quotesCards {
+        justify-content: space-between;
+        gap: 12px;
       }
     }
   }
@@ -300,15 +266,10 @@
   .pagination {
     flex-wrap: wrap;
     gap: 4px;
-
-    button {
-      padding: 4px 8px;
-      font-size: 12px;
-    }
+    button { padding: 4px 8px; font-size: 12px; }
   }
 }
 
-/* Extra small (up to 480px) */
 @media screen and (max-width: 480px) {
   .quotes {
     padding: 15px 0;
@@ -316,51 +277,303 @@
     .quotesContainer {
       .quotesContainerText {
         .quotesContent {
-          h1 {
-            font-size: 24px;
-          }
-          p {
-            font-size: 13px;
-          }
+          h1 { font-size: 24px; }
+          p  { font-size: 13px; }
         }
-
-        .addQuotes {
-          button {
-            padding: 6px 12px;
-            font-size: 12px;
-          }
-        }
+        .addQuotes button { padding: 6px 12px; font-size: 12px; }
       }
 
       .libraryFilters {
         gap: 10px;
-
         .librarySearchBox,
         .librarySortBox {
           padding: 8px 12px;
-
-          input,
-          select {
-            font-size: 13px;
-          }
+          input, select { font-size: 13px; }
         }
       }
 
       .quotesBox {
         width: 100%;
-        .quotesCards {
-          width: 100%;
-          gap: 10px;
-          flex-wrap: wrap
-        }
+        .quotesCards { width: 100%; gap: 10px; flex-wrap: wrap; }
       }
     }
   }
 
-  .pagination {
-    button {
-      padding: 3px 6px;
-      font-size: 11px;
+  .pagination button { padding: 3px 6px; font-size: 11px; }
+}
+
+/* ── Book Filter Row ──────────────────────────────────────────────────────── */
+.bookFilterRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.bookFilterBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1.5px solid #ede8df;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  font-family: "Poppins", sans-serif;
+  color: #7a6a55;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+
+  &:hover {
+    border-color: #5c3d2e;
+    color: #5c3d2e;
+  }
+
+  &.bookFilterActive {
+    background: #5c3d2e;
+    border-color: #5c3d2e;
+    color: #ffffff;
+
+    .bookFilterCount {
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
     }
   }
+}
+
+.bookFilterCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5efe4;
+  color: #9b8870;
+  border-radius: 20px;
+  padding: 1px 7px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-family: "Poppins", sans-serif;
+  min-width: 20px;
+}
+
+/* ── Share Overlay ────────────────────────────────────────────────────────── */
+.shareOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+}
+
+.shareModal {
+  background: #faf8f4;
+  border: 1.5px solid #ede8df;
+  border-radius: 20px;
+  padding: 32px 28px 28px;
+  max-width: 460px;
+  width: 100%;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.18);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.shareModalClose {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9b8870;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 4px;
+  transition: color 0.2s;
+  &:hover { color: #5c3d2e; }
+}
+
+.shareModalTitle {
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #5c3d2e;
+  margin: 0;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.shareCard {
+  background: #ffffff;
+  border: 1.5px solid #ede8df;
+  border-radius: 16px;
+  padding: 32px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  min-height: 160px;
+}
+
+.shareCardQuoteMark {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 4rem;
+  color: #b36619;
+  line-height: 0.8;
+  margin-bottom: -4px;
+}
+
+.shareCardText {
+  font-family: "Lora", Georgia, serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: #5c3d2e;
+  line-height: 1.8;
+  margin: 0;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.shareCardMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid #ede8df;
+}
+
+.shareCardBook {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #5c3d2e;
+}
+
+.shareCardAuthor {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.75rem;
+  color: #9b8870;
+}
+
+.shareCardBrand {
+  align-self: flex-end;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #b36619;
+  margin-top: 4px;
+}
+
+.shareActions {
+  display: flex;
+  gap: 10px;
+}
+
+.shareActionBtn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1.5px solid #ede8df;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.85rem;
+  color: #5c3d2e;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover:not(:disabled) {
+    border-color: #5c3d2e;
+    color: #5c3d2e;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &.shareActionPrimary {
+    background: #5c3d2e;
+    border-color: #5c3d2e;
+    color: #ffffff;
+
+    &:hover:not(:disabled) {
+      background: #7a635b;
+      border-color: #7a635b;
+    }
+  }
+}
+
+.deleteOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+}
+
+.deleteDialog {
+  background: #faf8f4;
+  border: 1.5px solid #ede8df;
+  border-radius: 16px;
+  padding: 32px 36px;
+  max-width: 380px;
+  width: 100%;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.14);
+  text-align: center;
+
+  p {
+    font-family: "Poppins", sans-serif;
+    font-size: 1rem;
+    color: #5c3d2e;
+    margin: 0 0 24px;
+    line-height: 1.6;
+  }
+}
+
+.deleteDialogActions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.deleteConfirmBtn {
+  background: #c0392b;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 28px;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  &:hover { opacity: 0.85; }
+}
+
+.deleteCancelBtn {
+  background: #f5efe4;
+  color: #5c3d2e;
+  border: 1.5px solid #ede8df;
+  border-radius: 10px;
+  padding: 10px 28px;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  &:hover { background: #ede8df; }
 }
