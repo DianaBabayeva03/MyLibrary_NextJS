@@ -204,10 +204,10 @@ export default function BookPage() {
             <div className={styles.details}>
               <h3>Details</h3>
               <div className={styles.arrow}></div>
-              <div className={styles.detail}>
+              {/* <div className={styles.detail}>
                 <h6>Publisher</h6>
                 <span>{book.bookPublisher || "Information not available"}</span>
-              </div>
+              </div> */}
               <div className={styles.detail}>
                 <h6>Publication Date</h6>
                 <span>{book.bookYear || "Information not available"}</span>

@@ -114,7 +114,7 @@ export default function Quotes() {
           <div className={styles.quotesBox}>
             <div className={styles.quotesCards}>
               {displayedQuotes.length === 0 ? (
-                <p>Heç bir quote əlavə olunmayıb.</p>
+                <p>No quotes have been added.</p>
               ) : (
                 displayedQuotes.map((q) => (
                   <QuotesCard

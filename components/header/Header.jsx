@@ -2,7 +2,7 @@
 
 import { LuBook, LuBookOpen } from "react-icons/lu";
 import styles from "./Header.module.scss";
-import { FaSearch, FaQuoteLeft, FaUser } from "react-icons/fa";
+import { FaSearch, FaQuoteLeft, FaUser, FaHome, FaPlus, FaBook, FaBookReader } from "react-icons/fa";
 import { TiThMenu } from "react-icons/ti";
 import { IoClose } from "react-icons/io5";
 import { useRouter } from "next/navigation";
@@ -189,6 +189,7 @@ export default function Header() {
               <li onClick={() => router.push("/library")}>Library</li>
               <li onClick={() => router.push("/addnewbook")}>Add a Book</li>
               <li onClick={() => router.push("/quotes")}>Quotes</li>
+              <li onClick={() => router.push("/authors")}>Authors</li>
             </ul>
           </nav>
 
@@ -376,10 +377,11 @@ export default function Header() {
         <div className={styles.mobileDivider} />
 
         <ul className={styles.mobileNavList}>
-          <li onClick={() => handleNav("/dashboard")}>🏠 Home</li>
-          <li onClick={() => handleNav("/library")}>📚 Library</li>
-          <li onClick={() => handleNav("/addnewbook")}>➕ Add a Book</li>
-          <li onClick={() => handleNav("/quotes")}>💬 Quotes</li>
+          <li onClick={() => handleNav("/dashboard")}> <span><FaHome /></span> Home</li>
+          <li onClick={() => handleNav("/library")}> <span><FaBook /></span> Library</li>
+          <li onClick={() => handleNav("/addnewbook")}> <span><FaPlus /></span> Add a Book</li>
+          <li onClick={() => handleNav("/quotes")}> <span><FaQuoteLeft /></span> Quotes</li>
+          <li onClick={() => handleNav("/authors")}> <span><FaBookReader /></span> Authors</li>
         </ul>
 
         <div className={styles.mobileDivider} />

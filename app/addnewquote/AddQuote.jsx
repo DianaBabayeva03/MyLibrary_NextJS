@@ -1,6 +1,6 @@
 "use client";
 
-import { FaBackspace, FaShare } from "react-icons/fa";
+import { FaBackspace, FaQuoteLeft, FaShare } from "react-icons/fa";
 import styles from "./AddQuote.module.scss";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -76,7 +76,7 @@ export default function AddQuote() {
     setSelectedBook(null);
   };
 
-  if (loading) return <p>Yüklənir...</p>;
+  if (loading) return <p>Loading...</p>;
 
   return (
     <section className={styles.addNewQuote}>
@@ -97,8 +97,8 @@ export default function AddQuote() {
         <div className={styles.addNewQuoteCard}>
           <div className={styles.bookInYourLibrary}>
             <div className={styles.cardsText}>
-              <h4>Kitab seçin</h4>
-              <span>{books.length} kitab</span>
+              <h4>Choose a Book</h4>
+              <span>{books.length} books</span>
             </div>
             <div className={styles.bookCards}>
               {books.map((book) => (
@@ -120,13 +120,13 @@ export default function AddQuote() {
 
           <div className={styles.quoteBox}>
             <div className={styles.quoteText}>
-              <h4>Sitat mətni</h4>
-              <span>ICON QOY</span>
+              <h4>Quote text</h4>
+              <span><FaQuoteLeft /></span>
             </div>
             <textarea
               value={quoteText}
               onChange={(e) => setQuoteText(e.target.value)}
-              placeholder="Sitatınızı daxil edin"
+              placeholder="Enter your quote"
             />
           </div>
 
@@ -137,7 +137,7 @@ export default function AddQuote() {
                 type="text"
                 value={quotePage}
                 onChange={(e) => setQuotePage(e.target.value)}
-                placeholder="Məsələn, 245"
+                placeholder="For example, 245"
               />
             </div>
           </div>
@@ -147,13 +147,13 @@ export default function AddQuote() {
               <span>
                 <FaBackspace />
               </span>{" "}
-              Ləğv et
+              Cancel
             </button>
             <button className={styles.share} onClick={handleShareQuote}>
               <span>
                 <FaShare />
               </span>{" "}
-              Paylaş
+              Share
             </button>
           </div>
         </div>

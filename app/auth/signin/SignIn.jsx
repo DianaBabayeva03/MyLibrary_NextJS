@@ -7,11 +7,13 @@ import styles from "./SignIn.module.scss";
 import { FaRegUser } from "react-icons/fa6";
 import { FaLock } from "react-icons/fa";
 import { useAuth } from "@/context/AuthContext";
+import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 
 export default function SignIn() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
   const {setUser} = useAuth();
 
@@ -61,7 +63,7 @@ export default function SignIn() {
             </div>
 
             <label htmlFor="password">Password</label>
-            <div className={styles.inputGroup}>
+            {/* <div className={styles.inputGroup}>
               <FaLock className={styles.icon} />
               <input
                 type="password"
@@ -70,8 +72,30 @@ export default function SignIn() {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
               />
-            </div>
-
+            </div> */}
+<div className={styles.inputGroup} style={{ position: "relative" }}>
+  <FaLock className={styles.icon} />
+  <input
+    type={showPassword ? "text" : "password"}
+    id="password"
+    value={password}
+    onChange={(e) => setPassword(e.target.value)}
+    placeholder="Enter your password"
+  />
+  <span
+    onClick={() => setShowPassword(!showPassword)}
+    style={{
+      position: "absolute",
+      right: "10px",
+      top: "50%",
+      transform: "translateY(-50%)",
+      cursor: "pointer",
+      color: "white",
+    }}
+  >
+    {showPassword ? <AiOutlineEyeInvisible /> : <AiOutlineEye />}
+  </span>
+</div>
             <button className={styles.signInBtn} type="submit" disabled={loading}>
               {loading ? "Logging in..." : "Login"}
             </button>

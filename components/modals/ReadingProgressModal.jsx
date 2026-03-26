@@ -40,7 +40,7 @@ export default function ReadingProgressModal({
       <div className={styles.modal}>
         <div className={styles.header}>
           <div className={styles.headerText}>
-            <span>HAZIRDA OXUNUR</span>
+            <span>CURRENTLY READING</span>
             <h2>{book.bookTitle}</h2>
             <p>{book.bookAuthor}</p>
           </div>
@@ -52,7 +52,7 @@ export default function ReadingProgressModal({
         </div>
 
         <div className={styles.pageInfo}>
-          <p>Cari səhifə</p>
+          <p>Current Page</p>
           <div className={styles.pageInfoCount}>
             <h1>{readingPage}</h1>
             <span> / {book.bookPageCount}</span>
@@ -61,7 +61,7 @@ export default function ReadingProgressModal({
         </div>
 
         <div className={styles.progress}>
-          <p>Ümumi tərəqqi</p>
+          <p>Overall Progress</p>
           <span>{progress}%</span>
         </div>
 
@@ -77,14 +77,15 @@ export default function ReadingProgressModal({
         <div className={styles.pagesLastDays}>
             <span><VscWand /></span>
             <p>
-          Son 3 gündə {pagesLast3Days} səhifə oxumusunuz. Bu templə kitabı{" "}
-          {finishDays} günə bitirəcəksiniz.
+          {/* Son 3 gündə {pagesLast3Days} səhifə oxumusunuz. Bu templə kitabı{" "}
+          {finishDays} günə bitirəcəksiniz. */}
+          Every page leaves a trace, shaping the way we see the world and ourselves.
         </p>
         </div>
 
         <div className={styles.buttons}>
           <button onClick={onClose} className={styles.cancel}>
-            Ləğv Et
+            Cancel
           </button>
 
           <button
@@ -94,7 +95,7 @@ export default function ReadingProgressModal({
               onClose();
             }}
           >
-            Yadda Saxla
+            Save Changes
           </button>
         </div>
       </div>

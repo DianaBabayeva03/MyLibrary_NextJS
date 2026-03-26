@@ -179,6 +179,7 @@
 @media screen and (max-width: 768px) {
   .signIn {
     .signInContainer {
+      width: 100%;
       .signInContent {
         width: 80%;
         padding: 25px;
@@ -209,9 +210,10 @@
 // ================== MOBILE (576px ↓) ==================
 @media screen and (max-width: 576px) {
   .signIn {
-    padding: 10px;
+    // padding: 10px;
 
     .signInContainer {
+      padding: 20px;
       .signInContent {
         width: 100%;
         padding: 20px;
@@ -257,7 +259,9 @@
 // ================== EXTRA SMALL (400px ↓) ==================
 @media screen and (max-width: 400px) {
   .signIn {
+    width: 100%;
     .signInContainer {
+      width: 100%;
       .signInContent {
         padding: 15px;
 

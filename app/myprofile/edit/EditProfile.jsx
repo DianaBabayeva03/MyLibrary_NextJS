@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import styles from "./EditProfile.module.scss";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
@@ -8,6 +8,8 @@ import { toast, ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { FaCamera } from "react-icons/fa";
 import { FiUpload } from "react-icons/fi";
+import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
+
 
 export default function EditProfile() {
   const [userName, setUserName] = useState("");
@@ -17,9 +19,13 @@ export default function EditProfile() {
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-
+  const [selectedFile, setSelectedFile] = useState(null);
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const { setUser } = useAuth();
   const router = useRouter();
+  const fileInputRef = useRef(null);
 
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem("user"));
@@ -29,31 +35,46 @@ export default function EditProfile() {
       setImage(user.avatar || "");
 
       if (user.birthday) {
-        const date = new Date(user.birthday);
-        if (!isNaN(date)) {
-          const year = date.getFullYear();
-          const month = String(date.getMonth() + 1).padStart(2, "0");
-          const day = String(date.getDate()).padStart(2, "0");
-          setBirthDay(`${year}-${month}-${day}`);
-        }
+        const dateStr = user.birthday.split("T")[0];
+        setBirthDay(dateStr);
       }
     }
   }, []);
 
-  // 🔹 Düyməyə clickdə işləyəcək funksiya
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setSelectedFile(file);
+      setImage(URL.createObjectURL(file));
+    }
+  };
+
   const handleSaveChanges = async () => {
     try {
-      // 1️⃣ Profil məlumatlarını update et
+      const formData = new FormData();
+
+      formData.append("name", userName);
+      formData.append("email", email);
+      formData.append("birthday", birthDay);
+
+      if (selectedFile) {
+        formData.append("avatar", selectedFile);
+      }
+
       const profileRes = await axios.put(
         `${process.env.NEXT_PUBLIC_API_URL}/readora/users/updateProfile`,
-        { name: userName, email, birthday: birthDay, avatar: image },
-        { withCredentials: true }
+        formData,
+        {
+          withCredentials: true,
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        }
       );
 
-      setUser(profileRes.data.user); // local state və context update
+      setUser(profileRes.data.user);
       localStorage.setItem("user", JSON.stringify(profileRes.data.user));
 
-      // 2️⃣ Şifrə doludursa dəyiş
       if (newPassword && currentPassword) {
         if (newPassword !== confirmPassword) {
           toast.error("Yeni şifrələr uyğun gəlmir!");
@@ -81,71 +102,175 @@ export default function EditProfile() {
   return (
     <section className={styles.editProfile}>
       <ToastContainer position="top-right" autoClose={3000} />
+
+      {/* Tək gizli input, ref ilə idarə olunur */}
+      <input
+        type="file"
+        ref={fileInputRef}
+        hidden
+        accept="image/*"
+        onChange={handleFileChange}
+      />
+
       <div className={styles.editProfileContainer}>
         <div className={styles.editProfileHeader}>
-          <h1>Profil Redaktəsi</h1>
-          <p>Şəxsi məlumatlarınızı və təhlükəsizlik parametrlərinizi buradan idarə edin.</p>
+          <h1>Edit Profile</h1>
+          <p>Edit your personal information and security settings here.</p>
         </div>
 
         <div className={styles.card}>
           {/* Avatar */}
           <div className={styles.profilePicture}>
             <div className={styles.avatar}>
-              <img src={image || "https://upload.wikimedia.org/wikipedia/commons/7/7c/Profile_avatar_placeholder_large.png"} alt="profile picture" />
-              <span className={styles.camera}><FaCamera /></span>
+              <img
+                src={
+                  image
+                    ? image.startsWith("http") || image.startsWith("blob:")
+                      ? image 
+                      : `${process.env.NEXT_PUBLIC_API_URL}${image}`
+                    : "/images/default-avatar-icon-of-social-media-user-vector.jpg"
+                }
+                alt="Profile avatar"
+                onError={(e) => {
+                  e.target.src =
+                    "/images/default-avatar-icon-of-social-media-user-vector.jpg";
+                }}
+              />
+              <span
+                className={styles.camera}
+                onClick={() => fileInputRef.current.click()} // 🔥
+              >
+                <FaCamera />
+              </span>
             </div>
             <div className={styles.avatarText}>
-              <h4>Profil Şəkli</h4>
-              <p>Şəkli dəyişmək üçün kameraya klikləyin və ya yeni şəkil yükləyin</p>
-              <button><FiUpload /> Şəkli Yüklə</button>
+              <h4>Profile Picture</h4>
+              <p>Click the camera icon to change your profile picture or upload a new image</p>
+              <button onClick={() => fileInputRef.current.click()}> {/* 🔥 */}
+                <FiUpload />
+                Upload Image
+              </button>
             </div>
           </div>
 
-          {/* Şəxsi məlumatlar */}
+          {/* Personal Information */}
           <div className={styles.section}>
-            <h3>Şəxsi Məlumatlar</h3>
+            <h3>Personal Information</h3>
             <div className={styles.grid}>
               <div className={styles.inputGroup}>
-                <label>İstifadəçi Adı (Nickname)</label>
+                <label>Username (Nickname)</label>
                 <input type="text" value={userName} onChange={e => setUserName(e.target.value)} />
               </div>
 
               <div className={styles.inputGroup}>
-                <label>Doğum tarixi</label>
+                <label>Birth Date</label>
                 <input type="date" value={birthDay} onChange={e => setBirthDay(e.target.value)} />
               </div>
             </div>
 
             <div className={styles.inputGroup}>
-              <label>Email Ünvanı</label>
+              <label>Email Address</label>
               <input type="email" value={email} onChange={e => setEmail(e.target.value)} />
             </div>
           </div>
 
           {/* Şifrə */}
-          <div className={styles.section}>
-            <h3>Şifrəni Yenilə</h3>
+          {/* <div className={styles.section}>
+            <h3>Reset Password</h3>
             <div className={styles.inputGroup}>
-              <label>Cari Şifrə</label>
-              <input type="password" value={currentPassword} onChange={e => setCurrentPassword(e.target.value)} placeholder="********" />
+              <label>Current Password</label>
+              <input  type="password" value={currentPassword} onChange={e => setCurrentPassword(e.target.value)} placeholder="********" />
             </div>
 
             <div className={styles.grid}>
               <div className={styles.inputGroup}>
-                <label>Yeni Şifrə</label>
-                <input type="password" value={newPassword} onChange={e => setNewPassword(e.target.value)} placeholder="Min 8 simvol" />
+                <label>New Password</label>
+                <input type="password" value={newPassword} onChange={e => setNewPassword(e.target.value)} placeholder="Min 8 characters" />
               </div>
 
               <div className={styles.inputGroup}>
-                <label>Yeni Şifrənin Təkrarı</label>
-                <input type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} placeholder="Təkrar daxil edin" />
+                <label>Confirm New Password</label>
+                <input type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} placeholder="Enter again" />
               </div>
             </div>
-          </div>
+          </div> */}
+<div className={styles.section}>
+  <h3>Reset Password</h3>
 
+  {/* Current Password */}
+  <div className={styles.inputGroup} style={{ position: "relative" }}>
+    <label>Current Password</label>
+    <input
+      type={showCurrentPassword ? "text" : "password"}
+      value={currentPassword}
+      onChange={e => setCurrentPassword(e.target.value)}
+      placeholder="********"
+    />
+    <span
+      style={{
+        position: "absolute",
+        right: "10px",
+        top: "70%",
+        transform: "translateY(-50%)",
+        cursor: "pointer",
+      }}
+      onClick={() => setShowCurrentPassword(!showCurrentPassword)}
+    >
+      {showCurrentPassword ? <AiOutlineEyeInvisible /> : <AiOutlineEye />}
+    </span>
+  </div>
+
+  <div className={styles.grid}>
+    {/* New Password */}
+    <div className={styles.inputGroup} style={{ position: "relative" }}>
+      <label>New Password</label>
+      <input
+        type={showNewPassword ? "text" : "password"}
+        value={newPassword}
+        onChange={e => setNewPassword(e.target.value)}
+        placeholder="Min 8 characters"
+      />
+      <span
+        style={{
+          position: "absolute",
+          right: "10px",
+          top: "70%",
+          transform: "translateY(-50%)",
+          cursor: "pointer",
+        }}
+        onClick={() => setShowNewPassword(!showNewPassword)}
+      >
+        {showNewPassword ? <AiOutlineEyeInvisible /> : <AiOutlineEye />}
+      </span>
+    </div>
+
+    {/* Confirm New Password */}
+    <div className={styles.inputGroup} style={{ position: "relative" }}>
+      <label>Confirm New Password</label>
+      <input
+        type={showConfirmPassword ? "text" : "password"}
+        value={confirmPassword}
+        onChange={e => setConfirmPassword(e.target.value)}
+        placeholder="Enter again"
+      />
+      <span
+        style={{
+          position: "absolute",
+          right: "10px",
+          top: "70%",
+          transform: "translateY(-50%)",
+          cursor: "pointer",
+        }}
+        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+      >
+        {showConfirmPassword ? <AiOutlineEyeInvisible /> : <AiOutlineEye />}
+      </span>
+    </div>
+  </div>
+</div>
           <div className={styles.actions}>
-            <button className={styles.cancel} onClick={() => router.back()}>Ləğv Et</button>
-            <button className={styles.save} onClick={handleSaveChanges}>Dəyişiklikləri Yadda Saxla</button>
+            <button className={styles.cancel} onClick={() => router.back()}>Cancel</button>
+            <button className={styles.save} onClick={handleSaveChanges}>Save Changes</button>
           </div>
         </div>
       </div>

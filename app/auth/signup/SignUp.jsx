@@ -5,9 +5,13 @@ import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import axios from "axios";
 import styles from "./SignUp.module.scss";
+import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
+import { useState } from "react";
 
 export default function SignUp() {
   const router = useRouter();
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   return (
     <div className={styles.signUp}>
@@ -33,8 +37,7 @@ export default function SignUp() {
                 .min(3, "Minimum 3 simvol")
                 .required("Nickname vacibdir"),
 
-              birthDate: Yup.date()
-                .required("Doğum tarixi vacibdir"),
+              birthDate: Yup.date().required("Doğum tarixi vacibdir"),
 
               password: Yup.string()
                 .min(6, "Şifrə minimum 6 simvol olmalıdır")
@@ -57,7 +60,7 @@ export default function SignUp() {
                 const { data } = await axios.post(
                   `${process.env.NEXT_PUBLIC_API_URL}/readora/users/signup`,
                   payload,
-                  { withCredentials: true }
+                  { withCredentials: true },
                 );
 
                 console.log("Signup success:", data);
@@ -65,9 +68,15 @@ export default function SignUp() {
                 router.push("/auth/signin"); // qeydiyyatdan sonra login page
                 resetForm();
               } catch (error) {
-                console.log("Signup error:", error.response?.data || error.message);
+                console.log(
+                  "Signup error:",
+                  error.response?.data || error.message,
+                );
                 //ALERT YERINE TOAST ELAVE ET!
-                alert(error.response?.data?.message || "Qeydiyyat zamanı xəta baş verdi");
+                alert(
+                  error.response?.data?.message ||
+                    "Qeydiyyat zamanı xəta baş verdi",
+                );
               } finally {
                 setSubmitting(false);
               }
@@ -103,7 +112,7 @@ export default function SignUp() {
                   <ErrorMessage name="birthDate" component="p" />
                 </div>
 
-                <div className={styles.formDiv}>
+                {/* <div className={styles.formDiv}>
                   <Field
                     className={styles.field}
                     type="password"
@@ -111,9 +120,9 @@ export default function SignUp() {
                     placeholder="Password"
                   />
                   <ErrorMessage name="password" component="p" />
-                </div>
+                </div> */}
 
-                <div className={styles.formDiv}>
+                {/* <div className={styles.formDiv}>
                   <Field
                     className={styles.field}
                     type="password"
@@ -121,8 +130,66 @@ export default function SignUp() {
                     placeholder="Confirm Password"
                   />
                   <ErrorMessage name="confirmPassword" component="p" />
+                </div> */}
+                <div
+                  className={styles.formDiv}
+                  style={{ position: "relative" }}
+                >
+                  <Field
+                    className={styles.field}
+                    type={showPassword ? "text" : "password"}
+                    name="password"
+                    placeholder="Password"
+                  />
+                  <span
+                    onClick={() => setShowPassword(!showPassword)}
+                    style={{
+                      position: "absolute",
+                      right: "10px",
+                      top: "60%",
+                      transform: "translateY(-50%)",
+                      cursor: "pointer",
+                      color: "white",
+                    }}
+                  >
+                    {showPassword ? (
+                      <AiOutlineEyeInvisible />
+                    ) : (
+                      <AiOutlineEye />
+                    )}
+                  </span>
+                  <ErrorMessage name="password" component="p" />
                 </div>
 
+                <div
+                  className={styles.formDiv}
+                  style={{ position: "relative" }}
+                >
+                  <Field
+                    className={styles.field}
+                    type={showConfirmPassword ? "text" : "password"}
+                    name="confirmPassword"
+                    placeholder="Confirm Password"
+                  />
+                  <span
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    style={{
+                      position: "absolute",
+                      right: "10px",
+                      top: "60%",
+                      transform: "translateY(-50%)",
+                      cursor: "pointer",
+                      color: "white",
+                    }}
+                  >
+                    {showConfirmPassword ? (
+                      <AiOutlineEyeInvisible />
+                    ) : (
+                      <AiOutlineEye />
+                    )}
+                  </span>
+                  <ErrorMessage name="confirmPassword" component="p" />
+                </div>
                 <button
                   type="submit"
                   className={styles.submitButton}
