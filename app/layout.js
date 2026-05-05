@@ -26,20 +26,16 @@ const poppins = Poppins({
   variable: '--font-poppins',
 });
 
-// const playwrite = Playwrite_NZ_Basic({
-//   subsets: ["latin"],
-//   weight: ["100","200","300","400"],
-//   variable: "--font-playwrite",
-// });
-
 export const metadata = {
   title: "Readora | Your Personal Reading Tracker",
   description: "Build your personal library, track your reading progress, and save your favorite book quotes with Readora.",
+  icons: {
+    icon: "/logo.png",
+  },
 };
 
 
 export default function RootLayout({ children }) {
-  
   
   return (
     <html lang="en">
