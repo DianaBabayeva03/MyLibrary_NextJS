@@ -1,4 +1,4 @@
-import Sidebar from '@/components/layout/Sidebar'
+import Sidebar from '@/components/layout/SideBar'
 import Header from '@/components/layout/Header'
 import styles from './layout.module.scss'
 
