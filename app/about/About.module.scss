@@ -223,193 +223,849 @@
         margin: 0 auto 40px;
       }
       .creedGrid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  text-align: left;
-  overflow: hidden;
-  font-family: "Poppins";
-  width: 100%;
-  .card {
-  padding: 40px;
-  margin-bottom: 40px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        text-align: left;
+        overflow: hidden;
+        font-family: "Poppins";
+        width: 100%;
+        .card {
+          padding: 40px;
+          margin-bottom: 40px;
+          border-radius: 10px;
+          h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin: 14px 0 10px;
+          }
 
-  border-radius: 10px;
-  h3 {
-    font-size: 20px;
-    font-weight: 600;
-    margin: 14px 0 10px;
-  }
+          p {
+            font-size: 16px;
+            line-height: 1.65;
+            width: 90%;
+          }
+          .cardIcon {
+            display: block;
+          }
+        }
+        .cardLight {
+          background: #ffffff;
+          color: #1c1209;
+          width: 67%;
+          p {
+            color: #5a4a38;
+          }
+        }
+        .cardDarkBrown {
+          background: #3e190d;
+          color: #f0e4d8;
+          width: 30%;
 
-  p {
-    font-size: 14px;
-    line-height: 1.65;
-  }
-}
-}
+          p {
+            color: rgba(240, 228, 216, 0.8);
+          }
+
+          .cardIcon {
+            color: #f0e4d8;
+          }
+        }
+
+        .cardGray {
+          background: #eae4da;
+          color: #1c1209;
+          width: 30%;
+          p {
+            color: #5a4a38;
+          }
+        }
+
+        .cardTeal {
+          background: #1a3535;
+          color: #e8f0ee;
+          display: flex;
+          padding: 0;
+          overflow: hidden;
+          width: 67%;
+          .tealImg {
+            width: 250px;
+            flex-shrink: 0;
+            object-fit: cover;
+            display: block;
+            margin: 40px;
+            border-radius: 15px;
+          }
+
+          .tealContent {
+            padding: 42px 36px;
+
+            h3 {
+              font-size: 20px;
+              font-weight: 600;
+              margin-bottom: 10px;
+            }
+
+            p {
+              font-size: 14px;
+              line-height: 1.65;
+            }
+          }
+
+          p {
+            color: rgba(232, 240, 238, 0.8);
+          }
+        }
+      }
     }
   }
 }
 
-
-
-/* ── Cards ── */
-
-
-.cardIcon {
-  display: block;
-}
-
-.cardLight {
-  background: #f5f0e8;
-  color: #1c1209;
-  width: 67%;
-
-  p {
-    color: #5a4a38;
-  }
-}
-
-.cardDarkBrown {
-  background: #3e190d;
-  color: #f0e4d8;
-  width: 30%;
-
-  p {
-    color: rgba(240, 228, 216, 0.8);
-  }
-
-  .cardIcon {
-    color: #f0e4d8;
-  }
-}
-
-.cardGray {
-  background: #eae4da;
-  color: #1c1209;
-width: 30%;
-  p {
-    color: #5a4a38;
-  }
-}
-
-.cardTeal {
-  background: #1a3535;
-  color: #e8f0ee;
-  display: flex;
-  padding: 0;
-  overflow: hidden;
-width: 67%;
-  p {
-    color: rgba(232, 240, 238, 0.8);
-  }
-}
-
-.tealImg {
-  width: 150px;
-  flex-shrink: 0;
-  object-fit: cover;
-  display: block;
-}
-
-.tealContent {
-  padding: 42px 36px;
-
-  h3 {
-    font-size: 20px;
-    font-weight: 600;
-    margin-bottom: 10px;
-  }
-
-  p {
-    font-size: 14px;
-    line-height: 1.65;
-  }
-}
-
-/* ── CTA ── */
 .cta {
-  padding: 110px 64px;
+  width: 100%;
   text-align: center;
-  background: #f5f0e8;
-
-  h2 {
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: clamp(28px, 3.5vw, 44px);
-    font-weight: 600;
-    margin-bottom: 14px;
-  }
-
-  p {
-    font-size: 16px;
-    color: #5a4a38;
+  background-color: #fff8f1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 0;
+  .ctaContainer {
+    background-color: #eee7df;
+    width: 80%;
+    padding: 40px 0;
+    border-radius: 10px;
     margin-bottom: 40px;
-    max-width: 460px;
-    margin-left: auto;
-    margin-right: auto;
-    line-height: 1.6;
+    h2 {
+      font-family: "Poppins";
+      font-size: clamp(28px, 3.5vw, 34px);
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #43271a;
+    }
+    p {
+      font-family: "Poppins";
+      font-size: 18px;
+      color: #5a4a38;
+      margin-bottom: 40px;
+      // max-width: 460px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+    .ctaBtn {
+      background: #553728;
+      color: #ffffff;
+      border: none;
+      padding: 17px 40px;
+      font-size: 16px;
+      font-family: "Poppins";
+      border-radius: 10px;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: background 0.2s ease;
+
+      &:hover {
+        background: rgba(90, 42, 20, 0.89);
+      }
+    }
   }
 }
 
-.ctaBtn {
-  background: #3e190d;
-  color: #f0e4d8;
-  border: none;
-  padding: 17px 40px;
-  font-size: 15px;
-  font-family: "EB Garamond", Georgia, serif;
-  border-radius: 3px;
-  cursor: pointer;
-  letter-spacing: 0.02em;
-  transition: background 0.2s ease;
 
-  &:hover {
-    background: #5a2a14;
-  }
-}
+// ─── Responsive Breakpoints ──────────────────────────────────────────────────
+// xl:  ≤1280px  — large tablets / small laptops
+// lg:  ≤1024px  — tablets landscape
+// md:  ≤768px   — tablets portrait
+// sm:  ≤480px   — phones
+// xs:  ≤360px   — small phones
+// ─────────────────────────────────────────────────────────────────────────────
 
-/* ── Responsive ── */
-@media (max-width: 768px) {
-  .hero,
-  .preserving {
-    flex-direction: column;
-    padding: 48px 24px 64px;
-    gap: 40px;
-  }
+// ── XL: Large tablets / small laptops ────────────────────────────────────────
+@media (max-width: 1280px) {
+  .about {
+    .goBack,
+    .hero,
+    .creed .creedContainer,
+    .preserving .preservingContainer {
+      width: 90%;
+    }
 
-  .heroLeft {
-    padding-top: 0;
-  }
+    .hero {
+      gap: 28px;
 
-  .quoteCard {
-    position: static;
-    margin-top: 16px;
-    width: auto;
-  }
+      .heroLeft {
+        .heroDesc {
+          font-size: 18px;
+          width: 90%;
+        }
+      }
 
-  .preservingImages {
-    img {
-      height: 200px;
+      .heroRight {
+        .quoteCard {
+          width: 240px;
+          padding: 22px 24px;
+          left: -18px;
+          bottom: -18px;
+        }
+      }
+    }
+
+    .preserving {
+      .preservingContainer {
+        .preservingLeft {
+          padding: 28px;
+        }
+      }
     }
   }
 
-  .creedGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .cardTeal {
-    flex-direction: column;
-  }
-
-  .tealImg {
-    width: 100%;
-    height: 180px;
-  }
-
-  .creed {
-    padding: 64px 24px;
-  }
   .cta {
-    padding: 64px 24px;
+    .ctaContainer {
+      width: 88%;
+    }
+  }
+}
+
+// ── LG: Tablets landscape ─────────────────────────────────────────────────────
+@media (max-width: 1024px) {
+  .about {
+    .goBack,
+    .hero,
+    .creed .creedContainer,
+    .preserving .preservingContainer {
+      width: 92%;
+    }
+
+    .goBack {
+      ul li {
+        font-size: 24px;
+      }
+    }
+
+    .hero {
+      gap: 20px;
+      padding: 28px 0;
+      margin-bottom: 24px;
+
+      .heroLeft {
+        width: 55%;
+
+        .heroTitle {
+          letter-spacing: -2px;
+          margin: 12px 0;
+        }
+
+        .heroDesc {
+          font-size: 16px;
+          padding-top: 14px;
+          width: 95%;
+        }
+      }
+
+      .heroRight {
+        width: 42%;
+
+        .quoteCard {
+          width: 210px;
+          padding: 18px 20px;
+          left: -14px;
+          bottom: -14px;
+
+          p {
+            font-size: 13px;
+          }
+        }
+      }
+    }
+
+    .preserving {
+      .preservingContainer {
+        padding: 28px 0;
+
+        .preservingLeft {
+          width: 48%;
+          padding: 20px;
+
+          h2 {
+            font-size: clamp(20px, 2.2vw, 24px);
+            margin-bottom: 14px;
+          }
+
+          > p {
+            font-size: 16px;
+            margin-bottom: 24px;
+          }
+
+          .privacyBlock {
+            strong {
+              font-size: 16px;
+            }
+
+            p {
+              font-size: 14px;
+            }
+          }
+        }
+
+        .preservingImages {
+          width: 48%;
+
+          .imgSmall {
+            height: 200px;
+          }
+
+          .imgBig {
+            height: 260px;
+          }
+        }
+      }
+    }
+
+    .creed {
+      .creedContainer {
+        .creedGrid {
+          .card {
+            padding: 28px;
+
+            h3 {
+              font-size: 21px;
+            }
+
+            p {
+              font-size: 15px;
+            }
+          }
+
+          .cardLight {
+            width: 65%;
+          }
+
+          .cardDarkBrown {
+            width: 32%;
+          }
+
+          .cardGray {
+            width: 32%;
+          }
+
+          .cardTeal {
+            width: 65%;
+
+            .tealImg {
+              width: 200px;
+              margin: 28px;
+            }
+
+            .tealContent {
+              padding: 30px 24px;
+
+              h3 {
+                font-size: 18px;
+              }
+
+              p {
+                font-size: 13px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .cta {
+    .ctaContainer {
+      width: 90%;
+
+      p {
+        font-size: 16px;
+        padding: 0 20px;
+      }
+    }
+  }
+}
+
+// ── MD: Tablets portrait ──────────────────────────────────────────────────────
+@media (max-width: 768px) {
+  .about {
+    .goBack {
+      width: 100%;
+      padding: 16px 20px 0;
+      box-sizing: border-box;
+
+      ul li {
+        font-size: 20px;
+      }
+    }
+
+    // Stack hero vertically
+    .hero {
+      width: 100%;
+      flex-direction: column;
+      padding: 24px 20px;
+      margin-bottom: 0;
+      gap: 40px;
+      box-sizing: border-box;
+
+      .heroLeft {
+        width: 100%;
+
+        .label {
+          font-size: 11px;
+        }
+
+        .heroTitle {
+          font-size: clamp(30px, 8vw, 48px);
+          letter-spacing: -1.5px;
+          margin: 10px 0;
+        }
+
+        .heroDesc {
+          font-size: 16px;
+          width: 100%;
+          padding-top: 12px;
+        }
+      }
+
+      .heroRight {
+        width: 100%;
+        margin-top: 0;
+        margin-bottom: 40px; // space for the overflowing quoteCard
+
+        .heroImg {
+          width: 100%;
+          aspect-ratio: 16 / 9;
+          border-radius: 10px;
+        }
+
+        .quoteCard {
+          width: calc(100% - 40px);
+          left: 20px;
+          bottom: -36px;
+          padding: 18px 20px;
+          box-sizing: border-box;
+
+          p {
+            font-size: 13px;
+          }
+        }
+      }
+    }
+
+    // Stack preserving section vertically
+    .preserving {
+      .preservingContainer {
+        width: 100%;
+        flex-direction: column;
+        padding: 40px 20px;
+        box-sizing: border-box;
+
+        .preservingLeft {
+          width: 100%;
+          padding: 0 0 28px;
+
+          h2 {
+            font-size: clamp(20px, 4vw, 26px);
+          }
+
+          > p {
+            font-size: 16px;
+            margin-bottom: 20px;
+          }
+
+          .privacyBlock {
+            strong {
+              font-size: 16px;
+            }
+
+            p {
+              font-size: 14px;
+            }
+          }
+        }
+
+        .preservingImages {
+          width: 100%;
+          justify-content: center;
+
+          .imgSmall {
+            width: 46%;
+            height: 180px;
+          }
+
+          .imgBig {
+            width: 50%;
+            height: 220px;
+          }
+        }
+      }
+    }
+
+    // Creed section: stack cards
+    .creed {
+      padding: 20px 0;
+
+      .creedContainer {
+        width: 100%;
+        padding: 28px 20px;
+        box-sizing: border-box;
+
+        .creedTitle {
+          font-size: clamp(22px, 5vw, 30px);
+          text-align: center;
+        }
+
+        .creedGrid {
+          flex-direction: column;
+          gap: 0;
+
+          .card {
+            width: 100% !important; // override all width variants
+            margin-bottom: 16px;
+            padding: 28px 24px;
+            box-sizing: border-box;
+
+            h3 {
+              font-size: 20px;
+            }
+
+            p {
+              width: 100%;
+              font-size: 15px;
+            }
+          }
+
+          // Teal card: stack image + content vertically
+          .cardTeal {
+            flex-direction: column;
+            padding: 0;
+
+            .tealImg {
+              width: calc(100% - 40px);
+              height: 200px;
+              margin: 24px 20px 0;
+              border-radius: 10px;
+              object-fit: cover;
+            }
+
+            .tealContent {
+              padding: 20px 24px 28px;
+              width: 100%;
+              box-sizing: border-box;
+
+              h3 {
+                font-size: 18px;
+              }
+
+              p {
+                font-size: 14px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .cta {
+    padding: 28px 0;
+
+    .ctaContainer {
+      width: 100%;
+      margin: 0 20px 28px;
+      width: calc(100% - 40px);
+      box-sizing: border-box;
+      padding: 32px 20px;
+
+      h2 {
+        font-size: clamp(22px, 5vw, 28px);
+      }
+
+      p {
+        font-size: 15px;
+        margin-bottom: 28px;
+      }
+
+      .ctaBtn {
+        padding: 15px 32px;
+        font-size: 15px;
+        width: 100%;
+      }
+    }
+  }
+}
+
+// ── SM: Phones ────────────────────────────────────────────────────────────────
+@media (max-width: 480px) {
+  .about {
+    .goBack {
+      padding: 12px 16px 0;
+
+      ul li {
+        font-size: 18px;
+      }
+    }
+
+    .hero {
+      padding: 18px 16px;
+      gap: 32px;
+
+      .heroLeft {
+        .heroTitle {
+          font-size: clamp(26px, 9vw, 38px);
+          letter-spacing: -1px;
+        }
+
+        .heroDesc {
+          font-size: 15px;
+          line-height: 1.65;
+        }
+      }
+
+      .heroRight {
+        margin-bottom: 44px;
+
+        .heroImg {
+          aspect-ratio: 4 / 3;
+        }
+
+        .quoteCard {
+          width: calc(100% - 32px);
+          left: 16px;
+          bottom: -40px;
+          padding: 14px 16px;
+
+          p {
+            font-size: 12px;
+            line-height: 1.5;
+          }
+        }
+      }
+    }
+
+    .preserving {
+      .preservingContainer {
+        padding: 36px 16px;
+
+        .preservingLeft {
+          > p {
+            font-size: 15px;
+          }
+
+          .privacyBlock {
+            strong {
+              font-size: 15px;
+            }
+
+            p {
+              font-size: 13px;
+            }
+          }
+        }
+
+        .preservingImages {
+          flex-direction: column;
+          align-items: center;
+          gap: 10px;
+
+          .imgSmall,
+          .imgBig {
+            width: 100%;
+            height: 200px;
+          }
+        }
+      }
+    }
+
+    .creed {
+      .creedContainer {
+        padding: 20px 16px;
+
+        .creedDivider {
+          width: 60px;
+          height: 3px;
+          margin-bottom: 28px;
+        }
+
+        .creedGrid {
+          .card {
+            padding: 22px 18px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+
+            h3 {
+              font-size: 18px;
+              margin: 10px 0 8px;
+            }
+
+            p {
+              font-size: 14px;
+            }
+          }
+
+          .cardTeal {
+            .tealImg {
+              width: calc(100% - 32px);
+              height: 170px;
+              margin: 18px 16px 0;
+            }
+
+            .tealContent {
+              padding: 16px 18px 22px;
+
+              h3 {
+                font-size: 17px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .cta {
+    padding: 20px 0;
+
+    .ctaContainer {
+      margin: 0 16px 20px;
+      width: calc(100% - 32px);
+      padding: 28px 16px;
+      border-radius: 10px;
+
+      h2 {
+        font-size: clamp(20px, 6vw, 26px);
+        margin-bottom: 10px;
+      }
+
+      p {
+        font-size: 14px;
+        margin-bottom: 22px;
+      }
+
+      .ctaBtn {
+        padding: 14px 24px;
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+// ── XS: Very small phones ─────────────────────────────────────────────────────
+@media (max-width: 360px) {
+  .about {
+    .goBack {
+      padding: 10px 12px 0;
+
+      ul li {
+        font-size: 16px;
+      }
+    }
+
+    .hero {
+      padding: 14px 12px;
+      gap: 28px;
+
+      .heroLeft {
+        .heroTitle {
+          font-size: clamp(22px, 10vw, 32px);
+          letter-spacing: -0.5px;
+        }
+
+        .heroDesc {
+          font-size: 14px;
+        }
+      }
+
+      .heroRight {
+        margin-bottom: 48px;
+
+        .quoteCard {
+          width: calc(100% - 24px);
+          left: 12px;
+          bottom: -42px;
+          padding: 12px 14px;
+
+          p {
+            font-size: 11px;
+          }
+        }
+      }
+    }
+
+    .preserving {
+      .preservingContainer {
+        padding: 28px 12px;
+
+        .preservingLeft {
+          h2 {
+            font-size: 18px;
+          }
+
+          > p {
+            font-size: 14px;
+          }
+        }
+
+        .preservingImages {
+          .imgSmall,
+          .imgBig {
+            height: 170px;
+          }
+        }
+      }
+    }
+
+    .creed {
+      .creedContainer {
+        padding: 16px 12px;
+
+        .creedGrid {
+          .card {
+            padding: 18px 14px;
+
+            h3 {
+              font-size: 16px;
+            }
+
+            p {
+              font-size: 13px;
+            }
+          }
+
+          .cardTeal {
+            .tealImg {
+              width: calc(100% - 24px);
+              height: 150px;
+              margin: 14px 12px 0;
+            }
+
+            .tealContent {
+              padding: 14px 14px 18px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .cta {
+    .ctaContainer {
+      margin: 0 12px 16px;
+      width: calc(100% - 24px);
+      padding: 22px 12px;
+
+      h2 {
+        font-size: 18px;
+      }
+
+      p {
+        font-size: 13px;
+        margin-bottom: 18px;
+      }
+
+      .ctaBtn {
+        padding: 12px 20px;
+        font-size: 13px;
+      }
+    }
   }
 }

@@ -81,7 +81,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* ─── CREED ─── */}
       <section className={styles.creed}>
         <div className={styles.creedContainer}>
           <h2 className={styles.creedTitle}>The Modern Archivist's Creed</h2>
@@ -153,7 +152,6 @@ export default function About() {
 
             {/* Card 4 – teal with image */}
             <div className={`${styles.card} ${styles.cardTeal}`}>
-              {/* öz şəkilini buraya yaz: /images/notebook.jpg */}
               <img
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMVKgclhnBqL8rYtalvhHc8T3mjAZ-SMjdDM9aNuSFvNFD13meSkcSrfIso39iU3Z8bErOqcvOJV8XKowsfrfwvZaN6Kk6QKxNw6Ot6ixsGjis-xqN_isVzfk9CUeAQIO_mM2MGYfZ20m72-2Dg9bLXyY5z8Im7M_9Atax_B77lNMWL29UUvEpxS1rYA-QqMYoZ-cHF8pdNSqVLjs6EwaKnlb3fXEgHT5Y_mgtXZXZw4eY-CDNbWL2oQt9fNXiSLgsmpkxLt2-HHM"
                 alt="Notebook on desk"
@@ -172,14 +170,15 @@ export default function About() {
         </div>
       </section>
 
-      {/* ─── CTA ─── */}
       <section className={styles.cta}>
-        <h2>Begin Your Archive Today</h2>
-        <p>
-          Join a global community of modern archivists preserving history one
-          book at a time.
-        </p>
-        <button className={styles.ctaBtn}>Create Your Sanctuary</button>
+        <div className={styles.ctaContainer}>
+          <h2>Begin Your Archive Today</h2>
+          <p>
+            Join a global community of modern archivists preserving history one
+            book at a time.
+          </p>
+          <button className={styles.ctaBtn}>Create Your Sanctuary</button>
+        </div>
       </section>
     </main>
   );

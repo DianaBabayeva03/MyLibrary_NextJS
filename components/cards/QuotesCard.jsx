@@ -23,20 +23,30 @@ export default function QuotesCard({
     onDelete(quoteId);
   };
 
+  // const imgSrc = (src) => {
+  //   if (!src) return null;
+  //   if (src.startsWith("http") || src.startsWith("blob:")) return src;
+  //   return `${process.env.NEXT_PUBLIC_API_URL}${src}`;
+  // };
+
   const imgSrc = (src) => {
     if (!src) return null;
-    if (src.startsWith("http") || src.startsWith("blob:")) return src;
+
+    if (
+      src.startsWith("https://") ||
+      src.startsWith("http://") ||
+      src.startsWith("blob:")
+    ) {
+      return src;
+    }
+
     return `${process.env.NEXT_PUBLIC_API_URL}${src}`;
   };
-
   return (
     <div className={styles.quotesCard}>
       <div className={styles.bookInformation}>
         <div className={styles.bookImg}>
-          <img
-            src={`${process.env.NEXT_PUBLIC_API_URL}${bookCover}`}
-            alt={bookTitle}
-          />
+          <img src={imgSrc(bookCover)} alt={bookTitle} />
         </div>
         <div className={styles.bookHeading}>
           <h5>{bookTitle}</h5>

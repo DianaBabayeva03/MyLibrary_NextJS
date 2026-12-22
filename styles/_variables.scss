@@ -1,0 +1,61 @@
+// ─── Rənglər ───────────────────────────────────────────
+$bg-main:        #FAF7F2;   // səhifə fonu
+$bg-sidebar:     #F2EDE6;   // sidebar fonu
+$bg-card:        #FFFFFF;   // kart fonu
+$bg-hover:       #EDE8E0;   // hover state
+
+$color-primary:  #2C1A0E;   // əsas mətn, button
+$color-secondary:#6B5744;   // ikinci dərəcəli mətn
+$color-muted:    #A89880;   // placeholder, label
+$color-border:   #E0D8CE;   // border-lər
+
+$color-accent:   #C4572A;   // urgent badge, accent
+$color-success:  #4A7C59;   // aktiv status
+$color-warning:  #B8860B;   // gözləyən status
+
+// ─── Tipografiya ───────────────────────────────────────
+$font-heading:   'Playfair Display', Georgia, serif;
+$font-body:      'DM Sans', 'Helvetica Neue', sans-serif;
+
+$text-xs:    0.72rem;   // 11.5px
+$text-sm:    0.85rem;   // 13.5px
+$text-base:  1rem;      // 16px
+$text-lg:    1.2rem;
+$text-xl:    1.5rem;
+$text-2xl:   2rem;
+$text-3xl:   2.75rem;
+
+$font-regular:  400;
+$font-medium:   500;
+$font-semibold: 600;
+$font-bold:     700;
+
+// ─── Spacing ───────────────────────────────────────────
+$space-1:  0.25rem;
+$space-2:  0.5rem;
+$space-3:  0.75rem;
+$space-4:  1rem;
+$space-5:  1.25rem;
+$space-6:  1.5rem;
+$space-8:  2rem;
+$space-10: 2.5rem;
+$space-12: 3rem;
+
+// ─── Layout ────────────────────────────────────────────
+$sidebar-width:    220px;
+$header-height:    64px;
+$content-padding:  $space-8;
+
+// ─── Border & Shadow ───────────────────────────────────
+$radius-sm:  6px;
+$radius-md:  10px;
+$radius-lg:  16px;
+$radius-full: 9999px;
+
+$shadow-sm:  0 1px 3px rgba(44, 26, 14, 0.08);
+$shadow-md:  0 4px 12px rgba(44, 26, 14, 0.10);
+$shadow-lg:  0 8px 24px rgba(44, 26, 14, 0.12);
+
+// ─── Transition ────────────────────────────────────────
+$transition-fast:   0.15s ease;
+$transition-normal: 0.25s ease;

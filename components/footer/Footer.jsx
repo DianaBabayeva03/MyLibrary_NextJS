@@ -10,7 +10,7 @@ export default function Footer() {
                 <div className={styles.footerNav}>
                     <ul>
                         <li onClick={() => router.push('/about')}>Haqqımızda</li>
-                        <li>Gizlilik</li>
+                        <li onClick={() => router.push('/privacypolicy')}>Gizlilik</li>
                         <li onClick={() => router.push('/faq')}>Suallar</li>
                         <li>Əlaqə</li>
                     </ul>

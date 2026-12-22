@@ -105,28 +105,57 @@ export default function AuthorDetail() {
     }
   };
 
+  // const handleFeatureNote = async (note) => {
+  //   const isAlreadyFeatured = featuredNote?._id === note._id;
+  //   const next = isAlreadyFeatured ? null : note;
+  //   setFeaturedNote(next);
+  //   if (lsKey) {
+  //     if (next) localStorage.setItem(lsKey, JSON.stringify(next));
+  //     else localStorage.removeItem(lsKey);
+  //   }
+  //   try {
+  //     await axios.patch(
+  //       `${process.env.NEXT_PUBLIC_API_URL}/readora/authors/${encodedName}/notes/${note._id}/feature`,
+  //       { featured: !isAlreadyFeatured },
+  //       { withCredentials: true },
+  //     );
+  //   } catch {
+  //     // optimistic
+  //   }
+  //   toast.success(
+  //     isAlreadyFeatured ? "Seçim ləğv edildi!" : "Qeyd öne çıxarıldı!",
+  //   );
+  // };
+
   const handleFeatureNote = async (note) => {
     const isAlreadyFeatured = featuredNote?._id === note._id;
     const next = isAlreadyFeatured ? null : note;
-    setFeaturedNote(next);
-    if (lsKey) {
-      if (next) localStorage.setItem(lsKey, JSON.stringify(next));
-      else localStorage.removeItem(lsKey);
-    }
+
     try {
       await axios.patch(
-        `${process.env.NEXT_PUBLIC_API_URL}/readora/authors/${encodedName}/notes/${note._id}/feature`,
+        `${process.env.NEXT_PUBLIC_API_URL}/readora/authors/${encodeURIComponent(authorName)}/notes/${note._id}/feature`,
         { featured: !isAlreadyFeatured },
         { withCredentials: true },
       );
-    } catch {
-      // optimistic
-    }
-    toast.success(
-      isAlreadyFeatured ? "Seçim ləğv edildi!" : "Qeyd öne çıxarıldı!",
-    );
-  };
 
+      setFeaturedNote(next);
+
+      if (lsKey) {
+        if (next) {
+          localStorage.setItem(lsKey, JSON.stringify(next));
+        } else {
+          localStorage.removeItem(lsKey);
+        }
+      }
+
+      toast.success(
+        isAlreadyFeatured ? "Seçim ləğv edildi!" : "Qeyd önə çıxarıldı!",
+      );
+    } catch (err) {
+      console.error("Feature note error:", err);
+      toast.error("Qeyd yenilənərkən xəta baş verdi!");
+    }
+  };
   const imgSrc = (src) =>
     !src
       ? null
