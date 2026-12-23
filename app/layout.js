@@ -32,6 +32,9 @@ export const metadata = {
   icons: {
     icon: "/logo.png",
   },
+  verification: {
+    google: "VbS9rW7IBKR3S7mMvIIza3A6FJlg8eBgr8d_QZfrnfw",
+  },
 };
 
 
